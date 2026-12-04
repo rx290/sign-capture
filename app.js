@@ -64,7 +64,8 @@ async function start(c) {
   consent = c; ls.set("signer", c.signer);
   $("who").textContent = `${c.signer} | ${c.role} | ${c.region}`;
   $("consentCard").classList.add("hidden"); $("workCard").classList.remove("hidden");
-  await refreshCounts(); buildList(); show(); updateSendInfo();
+  if (!words.length) { status("Loading the word list ..."); try { await wordsP; } catch { /* reported at boot */ } }
+  await refreshCounts(); buildList(); show(); updateSendInfo(); status("");
   loadHolistic().catch(() => {});      // warm up in the background
 }
 
@@ -216,6 +217,7 @@ function loop() {
 // ---------- recording ----------
 async function record() {
   if (recording || busy || !stream || !consent) return;
+  if (!list[pos]) { status("The word list is not loaded yet. Check the connection and reload the page.", "bad"); return; }
   busy = true; $("recBtn").disabled = true; $("retakeBtn").disabled = true;
   const w = list[pos], secs = +$("secs").value;
   status(`Get ready: "${pretty(w.word)}"`);
@@ -317,9 +319,10 @@ $("sendBtn").onclick = async () => {
 };
 
 // ---------- boot ----------
+const wordsP = loadWords();
 (async () => {
   if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(e => console.warn("sw", e));
-  try { await loadWords(); } catch (e) { status("Could not load the word list: " + e.message, "bad"); }
+  try { await wordsP; } catch (e) { status("Could not load the word list: " + e.message, "bad"); }
   await showResume();
   const last = ls.get("signer", null);
   if (last) { const c = (await allConsent()).find(c => c.signer === last); if (c) $("sid").value = c.signer; }

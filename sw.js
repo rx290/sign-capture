@@ -1,5 +1,5 @@
 // Offline support: everything the site needs is cached on first use. No request ever goes to another site.
-const CACHE = "sign-capture-2026-12-04b";
+const CACHE = "sign-capture-2026-12-04c";
 const FILES = ["./", "index.html", "review.html", "style.css", "app.js", "review.js", "store.js", "words.csv", "vendor/jszip/jszip.min.js"];
 // The big MediaPipe files (about 23 MB) are cached when the page first loads them, so a slow connection downloads them once.
 // The page sends "warm" after the tracker has loaded; anything still missing from the cache is fetched then.
