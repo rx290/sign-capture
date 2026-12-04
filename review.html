@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' blob: data:; form-action 'none'">
+<title>Sign Capture Review</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><h1>Review takes</h1><a class="hlink" href="index.html">Record</a></header>
+<main>
+<div class="card">
+  <div class="btns">
+    <button id="localBtn">Takes on this phone</button>
+    <label class="btnlink" for="zipIn">Open a zip file</label>
+    <input type="file" id="zipIn" accept=".zip,.txt,application/zip,text/plain" class="hidden">
+    <select id="filter"><option value="all">All</option><option value="unmarked">Not marked</option><option value="good">Good</option><option value="bad">Bad</option></select>
+  </div>
+  <p id="src" class="note">Keys: G good, B bad, N or right arrow next, P or left arrow previous, space replay.</p>
+</div>
+<div class="two">
+  <div class="card"><div id="list" class="list"></div></div>
+  <div class="card">
+    <h3 id="title">Pick a take</h3>
+    <canvas id="skel" width="640" height="480"></canvas>
+    <p id="meta" class="note"></p>
+    <div class="btns">
+      <button class="big good" id="goodBtn" disabled>Good</button>
+      <button class="big bad" id="badBtn" disabled>Bad</button>
+      <button class="ghost" id="playBtn" disabled>Replay</button>
+      <label class="tick"><input type="checkbox" id="slow"> half speed</label>
+    </div>
+    <div class="btns"><button id="saveBtn" disabled>Download zip with marks</button></div>
+    <p id="saveStatus" class="status"></p>
+  </div>
+</div>
+</main>
+<script src="vendor/jszip/jszip.min.js"></script>
+<script type="module" src="review.js"></script>
+</body>
+</html>

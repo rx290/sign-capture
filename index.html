@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1f6f5c">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' 'unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob: mediastream:; connect-src 'self' blob: data:; form-action 'none'">
+<title>Sign Capture</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><h1>Sign Capture</h1><span id="who"></span><a class="hlink" href="review.html">Review</a></header>
+<main>
+
+<!-- 1. consent -->
+<section id="consentCard" class="card">
+  <h2>Consent / رضامندی</h2>
+  <p>Version 2026-12-03. Read this with the person who will sign. Explain it in sign language (with an interpreter if needed) before anyone agrees.</p>
+  <details open>
+    <summary>Consent form (English)</summary>
+    <div class="form">
+      <p><b>Project:</b> PSL Lab, a private research project to build tools that recognise and teach Pakistan Sign Language (PSL) and show signs on an animated avatar. <b>Contact:</b> Muhammad Asad Waseem, Lahore.</p>
+      <p><b>What we ask you to do.</b> Sign words in front of a camera, one word at a time. A session takes about 30 to 60 minutes. You may take breaks at any time.</p>
+      <p><b>What we save.</b> Points only: this phone turns each video frame into about 115 points on your body, hands and face (positions, not a picture). Only these points are saved, with a signer code (not your name), your region and your role. <b>No video and no photo is saved or sent.</b></p>
+      <p><b>How it is used.</b> To train and test sign recognition and avatar animation, and for research papers. Papers show only numbers and avatar drawings, never your face or video. Your name is never published.</p>
+      <p><b>Your choices.</b> Taking part is voluntary. You can stop at any time without giving a reason. You can ask us to delete your data at any time by giving your signer code; we delete it within 14 days. Models already trained cannot "forget" one person, but your data will not be used in any new training. You can ask to see what was saved.</p>
+      <p><b>Children.</b> For this first stage we do not record anyone under 18.</p>
+      <p><b>Risks.</b> Very low. The points cannot easily be turned back into your picture. The main risk is that someone who knows you might recognise your signing style; we reduce this by never keeping or publishing video.</p>
+      <p><b>Data leaves this phone only when you press "Send to Asad"</b>, as a file you send yourself (for example on WhatsApp).</p>
+    </div>
+  </details>
+  <details open>
+    <summary>رضامندی کا فارم (اردو)</summary>
+    <div class="form ur">
+      <p><b>منصوبہ:</b> پی ایس ایل لیب، ایک نجی تحقیقی منصوبہ جو پاکستانی اشاروں کی زبان (PSL) کو پہچاننے، سکھانے اور اشاروں کو متحرک کارٹون (اوتار) پر دکھانے کے آلات بناتا ہے۔ <b>رابطہ:</b> محمد اسد وسیم، لاہور۔</p>
+      <p><b>ہم آپ سے کیا چاہتے ہیں۔</b> کیمرے کے سامنے ایک ایک کر کے الفاظ اشاروں میں کریں۔ ایک نشست تقریباً ۳۰ سے ۶۰ منٹ کی ہوگی۔ آپ جب چاہیں وقفہ لے سکتے ہیں۔</p>
+      <p><b>ہم کیا محفوظ کرتے ہیں۔</b> صرف نقطے: یہ فون ویڈیو کی ہر تصویر کو آپ کے جسم، ہاتھوں اور چہرے پر تقریباً ۱۱۵ نقطوں میں بدلتا ہے (جگہیں، تصویر نہیں)۔ صرف یہ نقطے ایک کوڈ کے ساتھ محفوظ ہوتے ہیں (آپ کا نام نہیں)، ساتھ آپ کا علاقہ اور آپ کا کردار۔ <b>کوئی ویڈیو یا تصویر نہ محفوظ ہوتی ہے نہ بھیجی جاتی ہے۔</b></p>
+      <p><b>استعمال کیسے ہوگا۔</b> اشاروں کی پہچان اور اوتار کی حرکت سکھانے اور جانچنے کے لیے، اور تحقیقی مقالوں کے لیے۔ مقالوں میں صرف اعداد اور اوتار کی تصویریں ہوں گی، آپ کا چہرہ یا ویڈیو کبھی نہیں۔ آپ کا نام کبھی شائع نہیں ہوگا۔</p>
+      <p><b>آپ کے اختیارات۔</b> حصہ لینا آپ کی مرضی ہے۔ آپ کسی بھی وقت بغیر وجہ بتائے رک سکتے ہیں۔ آپ اپنا کوڈ دے کر کسی بھی وقت اپنا ڈیٹا مٹانے کا کہہ سکتے ہیں؛ ہم ۱۴ دن کے اندر مٹا دیں گے۔ پہلے سے تیار شدہ ماڈل کسی ایک شخص کو "بھول" نہیں سکتے، لیکن آپ کا ڈیٹا کسی نئی تربیت میں استعمال نہیں ہوگا۔ آپ دیکھنے کا کہہ سکتے ہیں کہ کیا محفوظ ہوا۔</p>
+      <p><b>بچے۔</b> اس پہلے مرحلے میں ہم ۱۸ سال سے کم عمر کسی کی ریکارڈنگ نہیں کرتے۔</p>
+      <p><b>خطرات۔</b> بہت کم۔ نقطوں سے آسانی سے آپ کی تصویر نہیں بن سکتی۔ بڑا خطرہ یہ ہے کہ آپ کو جاننے والا کوئی شخص آپ کے اشاروں کے انداز سے پہچان لے؛ اسی لیے ہم ویڈیو نہ رکھتے ہیں نہ شائع کرتے ہیں۔</p>
+      <p><b>ڈیٹا اس فون سے صرف تب نکلتا ہے جب آپ "Send to Asad" دبائیں</b>، ایک فائل کی صورت میں جو آپ خود بھیجتے ہیں (مثلاً واٹس ایپ پر)۔</p>
+    </div>
+  </details>
+
+  <label class="tick"><input type="checkbox" id="cLm"> I agree that the body, hand and face <b>points</b> (not my picture) of my signs are saved and used as described. (required)
+    <span class="ur">میں راضی ہوں کہ میرے اشاروں کے جسم، ہاتھ اور چہرے کے <b>نقطے</b> (میری تصویر نہیں) اوپر بتائے گئے طریقے سے محفوظ اور استعمال ہوں۔ (ضروری)</span></label>
+  <label class="tick"><input type="checkbox" id="cAdult"> I am 18 years old or older. (required)
+    <span class="ur">میری عمر ۱۸ سال یا اس سے زیادہ ہے۔ (ضروری)</span></label>
+
+  <div class="grid">
+    <label>Signer code (no real name) / کوڈ <input type="text" id="sid" placeholder="e.g. lrn-01" autocomplete="off" autocapitalize="none" spellcheck="false"></label>
+    <label>Region / علاقہ <select id="region"></select></label>
+    <label>Role / کردار
+      <select id="role">
+        <option value="learner" selected>Learner, copying reference videos / سیکھنے والا</option>
+        <option value="deaf">Deaf signer / بہرا اشارہ کرنے والا</option>
+        <option value="interpreter">Interpreter / ترجمان</option>
+      </select></label>
+    <label>Device / آلہ
+      <select id="device"><option value="phone" selected>Phone</option><option value="tablet">Tablet</option><option value="pc">Laptop / PC</option></select></label>
+    <label>Witness or recorder code (optional) <input type="text" id="witness" autocomplete="off"></label>
+  </div>
+  <p class="note" id="roleNote">Learner takes are marked "learner": used for training only, never as the correct form of a sign.</p>
+  <button id="consentBtn" class="big">Agree and start / راضی ہوں، شروع کریں</button>
+  <div id="resume" class="hidden"><p>Or continue on this phone as:</p><div id="resumeList" class="btns"></div></div>
+</section>
+
+<!-- 2. recording -->
+<section id="workCard" class="hidden">
+  <div class="card wordcard">
+    <div class="wordline">
+      <div>
+        <div id="wordEn" class="word">...</div>
+        <div id="wordUr" class="ur wordur"></div>
+        <div id="wordRo" class="roman"></div>
+      </div>
+      <div class="prog"><span id="takeCount">0 / 3</span><small>takes</small></div>
+    </div>
+    <div class="btns">
+      <button class="ghost" id="prevBtn">Previous</button>
+      <a id="refLink" class="hidden" target="_blank" rel="noopener noreferrer">open reference</a>
+      <button class="ghost" id="nextBtn">Next word / اگلا لفظ</button>
+    </div>
+    <div class="bar"><div id="batchBar"></div></div>
+    <p class="note" id="batchText"></p>
+  </div>
+
+  <div class="card">
+    <div class="stage" id="stage"><video id="cam" playsinline muted></video><canvas id="overlay"></canvas><div id="count"></div><div id="rate"></div></div>
+    <div class="btns">
+      <button id="camBtn" class="big">Start camera / کیمرہ</button>
+      <button id="recBtn" class="big rec" disabled>Record / ریکارڈ</button>
+      <button id="retakeBtn" class="big ghost" disabled>Re-take / دوبارہ</button>
+    </div>
+    <p id="status" class="status"></p>
+  </div>
+
+  <div class="card">
+    <h3>Settings</h3>
+    <div class="grid">
+      <label>Camera <select id="facing"><option value="user">Front (selfie)</option><option value="environment">Back</option></select></label>
+      <label>Seconds per take <select id="secs"><option>2</option><option>3</option><option selected>4</option><option>5</option><option>6</option><option>8</option></select></label>
+      <label>Takes per word <select id="target"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option></select></label>
+      <label>Word list <select id="batch"><option value="basic">Basic 100</option><option value="all">All words</option></select></label>
+      <label class="tick"><input type="checkbox" id="handsfree"> Hands-free: after a good take, start the next one by itself</label>
+    </div>
+    <label>Jump to word <input type="text" id="jump" list="wordList" placeholder="type to search" autocomplete="off"></label>
+    <datalist id="wordList"></datalist>
+  </div>
+
+  <div class="card">
+    <h3>Send / بھیجیں</h3>
+    <p id="sendInfo" class="note"></p>
+    <label class="tick"><input type="checkbox" id="inclSent"> Include takes already sent</label>
+    <div class="btns"><button id="sendBtn" class="big">Send to Asad</button></div>
+    <p id="sendStatus" class="status"></p>
+    <details><summary>More</summary>
+      <div class="btns">
+        <button class="ghost" id="switchBtn">Change signer</button>
+        <button class="ghost danger" id="wipeBtn">Delete all data on this phone</button>
+      </div>
+    </details>
+  </div>
+</section>
+</main>
+<script src="vendor/jszip/jszip.min.js"></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>

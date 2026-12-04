@@ -1,0 +1,325 @@
+import { FilesetResolver, HolisticLandmarker } from "./vendor/mediapipe/vision_bundle.mjs";
+import { K, REGIONS, safe, signerCode, localIso, stamp, framesToHalf, handFrac, putTake, delTake, allTakes, putConsent, allConsent,
+  wipeAll, persist, buildZip, drawSkeleton, parseCsv, APP_VERSION } from "./store.js";
+
+const $ = id => document.getElementById(id);
+const FACE = [61, 146, 91, 181, 84, 17, 314, 405, 321, 375, 291, 409, 270, 269, 267, 0, 37, 39, 40, 185,
+  70, 63, 105, 66, 107, 336, 296, 334, 293, 300, 33, 133, 159, 145, 362, 263, 386, 374, 1, 152];   // same as psl/landmarks.py
+const FPS = 15, MIN_HAND = 0.5;
+// Basic batch: words.csv has no "basic" group, so the first batch is the everyday + numbers + adjectives groups (97 words)
+// plus three common words from the main list. Order inside the batch follows words.csv.
+const BASIC_GROUPS = ["everyday", "numbers", "adjectives"], BASIC_EXTRA = ["aap", "boy", "book"];
+// A reference link is shown only when words.csv itself has a url column with a psl.org.pk word page. Nothing is fetched or embedded.
+const REF_OK = /^https:\/\/(www\.)?psl\.org\.pk\//;
+
+const ls = {
+  get(k, d) { try { const v = localStorage.getItem("sc." + k); return v === null ? d : JSON.parse(v); } catch { return d; } },
+  set(k, v) { try { localStorage.setItem("sc." + k, JSON.stringify(v)); } catch { /* private mode */ } },
+};
+
+let consent = null, words = [], list = [], pos = 0, counts = {}, holistic = null, holisticP = null, stream = null, wake = null;
+let recording = false, busy = false, frames = [], lastTake = null, lastT = 0, cancelHandsfree = null, rate = 0, rateN = 0, rateT0 = 0;
+
+function status(t, cls = "") { const s = $("status"); s.textContent = t; s.className = "status " + cls; }
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const pretty = w => w.replace(/[_-]+/g, " ").trim();
+
+// ---------- consent ----------
+for (const r of REGIONS) $("region").add(new Option(r, r, false, r === "punjab"));
+$("role").onchange = () => {
+  $("roleNote").textContent = $("role").value === "learner"
+    ? 'Learner takes are marked "learner": used for training only, never as the correct form of a sign.'
+    : "Takes are marked as fluent signing (dataset psl-lab-capture).";
+};
+
+$("consentBtn").onclick = async () => {
+  if (!$("cLm").checked) return alert("Please tick the points consent box. / نقطوں کی رضامندی ضروری ہے۔");
+  if (!$("cAdult").checked) return alert("Only adults (18+) can record in this stage. / اس مرحلے میں صرف ۱۸ سال سے زیادہ عمر۔");
+  const sid = signerCode($("sid").value);
+  if (!sid) return alert("Please type a signer code, not a real name (e.g. lrn-01). / کوڈ لکھیں۔");
+  const role = $("role").value;
+  const c = { signer: sid, role, dataset: role === "learner" ? "learner" : "psl-lab-capture", region: $("region").value, device: $("device").value,
+    age_group: "18+", adult: true, hearing: role === "deaf" ? "Deaf" : role === "interpreter" ? "hearing (interpreter)" : "hearing learner",
+    witness: $("witness").value.trim().slice(0, 60), agree_landmarks: true, agree_video: false, form_version: "2026-12-03",
+    app: "sign-capture-web " + APP_VERSION, ua: navigator.userAgent, saved: localIso() };
+  await putConsent(c);
+  persist();
+  start(c);
+};
+
+async function showResume() {
+  const cs = await allConsent();
+  if (!cs.length) return;
+  $("resume").classList.remove("hidden");
+  const box = $("resumeList"); box.innerHTML = "";
+  for (const c of cs) {
+    const b = document.createElement("button"); b.className = "ghost";
+    b.textContent = `${c.signer} (${c.role}, ${c.region})`;
+    b.onclick = () => start(c);
+    box.appendChild(b);
+  }
+}
+
+async function start(c) {
+  consent = c; ls.set("signer", c.signer);
+  $("who").textContent = `${c.signer} | ${c.role} | ${c.region}`;
+  $("consentCard").classList.add("hidden"); $("workCard").classList.remove("hidden");
+  await refreshCounts(); buildList(); show(); updateSendInfo();
+  loadHolistic().catch(() => {});      // warm up in the background
+}
+
+$("switchBtn").onclick = () => { stopCamera(); consent = null; $("workCard").classList.add("hidden"); $("consentCard").classList.remove("hidden"); showResume(); };
+$("wipeBtn").onclick = async () => {
+  if (!confirm("Delete ALL takes and consent records on this phone? This cannot be undone.")) return;
+  await wipeAll(); stopCamera(); location.reload();
+};
+
+// ---------- words ----------
+async function loadWords() {
+  const rows = parseCsv(await (await fetch("words.csv")).text());
+  words = rows.filter(r => r.word).map(r => ({ word: r.word, label: safe(r.word), urdu: r.urdu || "", roman: r.roman || "", group: r.group || "",
+    url: REF_OK.test(r.url || "") ? r.url : "" }));
+  const dl = $("wordList"); dl.innerHTML = "";
+  for (const w of words) dl.appendChild(new Option(w.word));
+}
+
+function buildList() {
+  const batch = $("batch").value;
+  if (batch === "all") list = words.slice();
+  else {
+    list = words.filter(w => BASIC_GROUPS.includes(w.group));
+    for (const x of BASIC_EXTRA) { const w = words.find(w => w.word === x); if (w && !list.includes(w)) list.push(w); }
+    list = list.slice(0, 100);
+  }
+  pos = Math.min(ls.get("pos." + batch, 0), list.length - 1);
+  // start at the first word that still needs takes
+  const target = +$("target").value;
+  if ((counts[list[pos]?.label] || 0) >= target) { const i = list.findIndex(w => (counts[w.label] || 0) < target); if (i >= 0) pos = i; }
+}
+
+async function refreshCounts() {
+  counts = {};
+  for (const t of await allTakes()) if (t.signer === consent.signer) counts[t.label] = (counts[t.label] || 0) + 1;
+}
+
+function show() {
+  const w = list[pos]; if (!w) return;
+  ls.set("pos." + $("batch").value, pos);
+  $("wordEn").textContent = pretty(w.word);
+  $("wordUr").textContent = w.urdu;
+  $("wordRo").textContent = w.roman ? "Roman: " + w.roman : "";
+  const target = +$("target").value, n = counts[w.label] || 0;
+  $("takeCount").textContent = `${n} / ${target}`;
+  const a = $("refLink");
+  if (w.url) { a.href = w.url; a.classList.remove("hidden"); } else { a.removeAttribute("href"); a.classList.add("hidden"); }
+  const done = list.filter(x => (counts[x.label] || 0) >= target).length;
+  $("batchBar").style.width = (100 * done / list.length).toFixed(1) + "%";
+  $("batchText").textContent = `Word ${pos + 1} of ${list.length}. Finished: ${done} of ${list.length} words (${target} takes each).`;
+  $("retakeBtn").disabled = !(lastTake && lastTake.label === w.label);
+}
+function go(d) { if (recording || busy) return; pos = (pos + d + list.length) % list.length; lastTake = null; show(); status(""); }
+$("nextBtn").onclick = () => go(1);
+$("prevBtn").onclick = () => go(-1);
+$("jump").onchange = () => {
+  const q = $("jump").value.trim().toLowerCase(); if (!q) return;
+  let i = list.findIndex(w => w.word === q);
+  if (i < 0) { const w = words.find(w => w.word === q); if (w) { $("batch").value = "all"; ls.set("batch", "all"); buildList(); i = list.indexOf(w); } }
+  if (i >= 0) { pos = i; lastTake = null; show(); }
+  $("jump").value = "";
+};
+
+// ---------- settings ----------
+for (const id of ["facing", "secs", "target", "batch"]) {
+  const v = ls.get(id, null); if (v !== null) $(id).value = v;
+  $(id).onchange = () => { ls.set(id, $(id).value); if (id === "batch") { buildList(); show(); } else if (id === "target") show(); else if (id === "facing" && stream) startCamera(); };
+}
+$("handsfree").checked = ls.get("handsfree", false);
+$("handsfree").onchange = () => ls.set("handsfree", $("handsfree").checked);
+
+// ---------- MediaPipe + camera ----------
+function loadHolistic() {
+  if (!holisticP) holisticP = (async () => {
+    const fs = await FilesetResolver.forVisionTasks("./vendor/mediapipe/wasm");
+    const order = new URLSearchParams(location.search).has("cpu") ? ["CPU"] : ["GPU", "CPU"];   // ?cpu forces the CPU path (tests, odd GPUs)
+    for (const delegate of order) {
+      try {
+        holistic = await HolisticLandmarker.createFromOptions(fs, { baseOptions: { modelAssetPath: "./vendor/mediapipe/holistic_landmarker.task", delegate },
+          runningMode: "VIDEO", minPoseDetectionConfidence: 0.4, minHandLandmarksConfidence: 0.4 });
+        console.log("holistic ready", delegate);
+        return holistic;
+      } catch (e) { console.warn(delegate, e); }
+    }
+    holisticP = null;
+    throw new Error("MediaPipe Holistic failed to load");
+  })();
+  return holisticP;
+}
+
+function toFrame(r) {
+  const f = new Array(K).fill(null);
+  const put = (arr, off, idx) => { if (!arr) return; (idx || arr.map((_, i) => i)).forEach((i, n) => { const p = arr[i]; if (p) f[off + n] = [p.x, p.y, p.z]; }); };
+  put(r.poseLandmarks?.[0], 0); put(r.leftHandLandmarks?.[0], 33); put(r.rightHandLandmarks?.[0], 54); put(r.faceLandmarks?.[0], 75, FACE);
+  return f;
+}
+
+function stopCamera() {
+  if (stream) stream.getTracks().forEach(t => t.stop());
+  stream = null;
+  if (wake) { wake.release().catch(() => {}); wake = null; }
+}
+
+async function startCamera() {
+  status("Loading hand tracker (first time can take a minute) ...");
+  $("camBtn").disabled = true;
+  try {
+    await loadHolistic();
+    stopCamera();
+    stream = await navigator.mediaDevices.getUserMedia({ audio: false,
+      video: { facingMode: { ideal: $("facing").value }, width: { ideal: 1280 }, height: { ideal: 720 }, frameRate: { ideal: 30 } } });
+    const v = $("cam"); v.srcObject = stream; await v.play();
+    const mirror = $("facing").value === "user";
+    v.classList.toggle("mirror", mirror); $("overlay").classList.toggle("mirror", mirror);
+    $("stage").style.aspectRatio = `${v.videoWidth} / ${v.videoHeight}`;
+    try { wake = await navigator.wakeLock?.request("screen"); } catch { /* not supported */ }
+    $("recBtn").disabled = false; $("camBtn").textContent = "Restart camera";
+    status("Camera on. Stand 1.5 to 2 m away, whole upper body and both hands in view. Then press Record.");
+    requestAnimationFrame(loop);
+  } catch (e) {
+    status("Camera error: " + e.message, "bad");
+  } finally { $("camBtn").disabled = false; }
+}
+$("camBtn").onclick = startCamera;
+document.addEventListener("visibilitychange", async () => {
+  if (document.visibilityState === "visible" && stream && !wake) { try { wake = await navigator.wakeLock?.request("screen"); } catch { /* ignore */ } }
+});
+
+function loop() {
+  const v = $("cam");
+  if (!stream) return;
+  const now = performance.now();
+  if (v.readyState >= 2 && now - lastT >= 1000 / FPS) {
+    lastT = now;
+    let f;
+    try { f = toFrame(holistic.detectForVideo(v, now)); } catch (e) { console.warn(e); f = new Array(K).fill(null); }
+    const c = $("overlay");
+    if (c.width !== v.videoWidth) { c.width = v.videoWidth; c.height = v.videoHeight; }
+    const g = c.getContext("2d"); g.clearRect(0, 0, c.width, c.height);
+    drawSkeleton(g, f, c.width, c.height, { aspect: c.height / c.width, clear: false });
+    if (recording) frames.push(f);
+    rateN++;
+    if (now - rateT0 > 2000) { rate = rateN * 1000 / (now - rateT0); rateN = 0; rateT0 = now; $("rate").textContent = `${rate.toFixed(0)} fps${rate < 8 ? " (slow phone: close other apps)" : ""}`; }
+  }
+  requestAnimationFrame(loop);
+}
+
+// ---------- recording ----------
+async function record() {
+  if (recording || busy || !stream || !consent) return;
+  busy = true; $("recBtn").disabled = true; $("retakeBtn").disabled = true;
+  const w = list[pos], secs = +$("secs").value;
+  status(`Get ready: "${pretty(w.word)}"`);
+  const cnt = $("count");
+  for (const n of [3, 2, 1]) { cnt.textContent = n; await sleep(1000); }
+  cnt.textContent = ""; cnt.classList.add("rec");
+  frames = []; recording = true; $("recBtn").classList.add("on");
+  const t0 = performance.now();
+  while (performance.now() - t0 < secs * 1000) { cnt.textContent = "REC " + Math.ceil(secs - (performance.now() - t0) / 1000); await sleep(100); }
+  recording = false; $("recBtn").classList.remove("on"); cnt.textContent = ""; cnt.classList.remove("rec");
+  const fr = frames.slice(), hf = handFrac(fr), v = $("cam");
+  let ok = false;
+  if (fr.length < 5) status("Take too short: the phone could not keep up. Try again. / ریکارڈنگ بہت چھوٹی۔ دوبارہ کریں۔", "bad");
+  else if (hf < MIN_HAND) status(`Rejected: hands seen in only ${Math.round(hf * 100)}% of the take (need 50%). Check light, distance and that both hands are in the picture, then try again. / ہاتھ صاف نظر نہیں آئے۔ روشنی اور فاصلہ دیکھیں، دوبارہ کریں۔`, "bad");
+  else {
+    const d = new Date(), portrait = v.videoHeight > v.videoWidth;
+    const take = { id: `cap_${consent.signer}_${w.label}_${stamp(d)}`, label: w.label, signer: consent.signer, dataset: consent.dataset,
+      frames: fr.length, hand_frac: Math.round(hf * 1000) / 1000, error: "", region: safe(consent.region),
+      device: safe(`${consent.device}-${$("facing").value === "user" ? "front" : "back"}-${portrait ? "portrait" : "landscape"}`, 40),
+      created: localIso(d), fps: Math.round(fr.length / secs * 10) / 10, aspect: v.videoHeight / v.videoWidth, lm: framesToHalf(fr).buffer, mark: "", sent: false };
+    try {
+      await putTake(take);
+      lastTake = take; counts[w.label] = (counts[w.label] || 0) + 1; ok = true;
+      status(`Saved take ${counts[w.label]} of "${pretty(w.word)}". Hands seen ${Math.round(hf * 100)}%. / محفوظ ہو گیا۔`, "good");
+    } catch (e) { status("Could not save: " + e.message, "bad"); }
+  }
+  busy = false; $("recBtn").disabled = false;
+  show(); updateSendInfo();
+  const target = +$("target").value;
+  if (ok && (counts[w.label] || 0) >= target) {
+    status($("status").textContent + " Word done, next word. / اگلا لفظ۔", "good");
+    await sleep(1500); if (list[pos] === w) go(1);
+  }
+  if ($("handsfree").checked && ok) {
+    let stop = false; cancelHandsfree = () => { stop = true; };
+    await sleep(2000);
+    cancelHandsfree = null;
+    if (!stop && stream && !recording && !busy) record();
+  }
+}
+$("recBtn").onclick = () => { if (cancelHandsfree) cancelHandsfree(); record(); };
+$("retakeBtn").onclick = async () => {
+  if (cancelHandsfree) cancelHandsfree();
+  if (lastTake && lastTake.label === list[pos].label) {
+    await delTake(lastTake.id);
+    counts[lastTake.label] = Math.max(0, (counts[lastTake.label] || 1) - 1);
+    lastTake = null; show(); updateSendInfo();
+  }
+  record();
+};
+
+// ---------- send ----------
+async function updateSendInfo() {
+  const all = await allTakes(), unsent = all.filter(t => !t.sent).length;
+  $("sendInfo").textContent = `${all.length} takes on this phone, ${unsent} not sent yet. Only body, hand and face points are saved; no video, no photos.`;
+}
+
+function download(blob, name) {
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 60000);
+}
+async function toBase64(blob) {
+  const u8 = new Uint8Array(await blob.arrayBuffer()); let s = "";
+  for (let i = 0; i < u8.length; i += 0x8000) s += String.fromCharCode.apply(null, u8.subarray(i, i + 0x8000));
+  return btoa(s).replace(/.{76}/g, "$&\n");
+}
+
+$("sendBtn").onclick = async () => {
+  const ss = $("sendStatus");
+  const takes = (await allTakes()).filter(t => $("inclSent").checked || !t.sent).sort((a, b) => a.id < b.id ? -1 : 1);
+  if (!takes.length) { ss.textContent = "Nothing new to send."; return; }
+  ss.textContent = `Packing ${takes.length} takes ...`;
+  const signers = new Set(takes.map(t => t.signer));
+  const consents = (await allConsent()).filter(c => signers.has(c.signer));
+  const blob = await buildZip(takes, consents);
+  const tag = [...signers].join("+").slice(0, 40);
+  const name = `psl_capture_${tag}_${stamp().slice(0, 10)}.zip`;
+  const text = `PSL capture: ${takes.length} takes from ${[...signers].join(", ")}`;
+  let how = null;
+  try {
+    const zf = new File([blob], name, { type: "application/zip" });
+    if (navigator.canShare && navigator.canShare({ files: [zf] })) { await navigator.share({ files: [zf], title: name, text }); how = "shared"; }
+    else {
+      // Chrome on Android does not share .zip files; a .zip.txt (base64) goes through WhatsApp, and import_capture_zip.py reads it.
+      const tf = new File([await toBase64(blob)], name + ".txt", { type: "text/plain" });
+      if (navigator.canShare && navigator.canShare({ files: [tf] })) { await navigator.share({ files: [tf], title: name, text }); how = "shared as text"; }
+    }
+  } catch (e) {
+    if (e.name === "AbortError") { ss.textContent = "Share cancelled. Nothing was marked as sent."; return; }
+    console.warn(e);
+  }
+  if (!how) { download(blob, name); how = "downloaded"; }
+  for (const t of takes) { t.sent = true; await putTake(t); }
+  ss.textContent = how === "downloaded"
+    ? `Saved ${name} to Downloads. Open WhatsApp, chat with Asad, attach, Document, pick this file.`
+    : `Done (${how}): ${takes.length} takes in ${name}.`;
+  updateSendInfo();
+};
+
+// ---------- boot ----------
+(async () => {
+  if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(e => console.warn("sw", e));
+  try { await loadWords(); } catch (e) { status("Could not load the word list: " + e.message, "bad"); }
+  await showResume();
+  const last = ls.get("signer", null);
+  if (last) { const c = (await allConsent()).find(c => c.signer === last); if (c) $("sid").value = c.signer; }
+})();
