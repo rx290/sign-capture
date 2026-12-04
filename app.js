@@ -146,6 +146,7 @@ function loadHolistic() {
         holistic = await HolisticLandmarker.createFromOptions(fs, { baseOptions: { modelAssetPath: "./vendor/mediapipe/holistic_landmarker.task", delegate },
           runningMode: "VIDEO", minPoseDetectionConfidence: 0.4, minHandLandmarksConfidence: 0.4 });
         console.log("holistic ready", delegate);
+        navigator.serviceWorker?.ready.then(r => r.active && r.active.postMessage("warm")).catch(() => {});
         return holistic;
       } catch (e) { console.warn(delegate, e); }
     }
@@ -169,7 +170,7 @@ function stopCamera() {
 }
 
 async function startCamera() {
-  status("Loading hand tracker (first time can take a minute) ...");
+  status("Loading hand tracker. First time only: about 23 MB, can take a few minutes on a slow connection ...");
   $("camBtn").disabled = true;
   try {
     await loadHolistic();
