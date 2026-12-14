@@ -23,7 +23,7 @@ label.tick input { width:26px; height:26px; flex:0 0 auto; margin-top:2px; }
 label.tick .ur { flex-basis:100%; }
 input[type=text], select { font:inherit; padding:10px; width:100%; border:1px solid var(--line); border-radius:8px; background:var(--card); color:var(--ink); min-height:46px; }
 button, .btnlink { font:inherit; padding:12px 18px; border-radius:10px; border:2px solid var(--acc); background:var(--acc); color:#fff; cursor:pointer; min-height:50px; text-decoration:none; display:inline-flex; align-items:center; justify-content:center; }
-button.big { font-size:20px; padding:14px 22px; min-height:62px; flex:1 1 160px; font-weight:600; }
+button.big, .btnlink.big { font-size:20px; padding:14px 22px; min-height:62px; flex:1 1 160px; font-weight:600; }
 button.ghost { background:transparent; color:var(--acc); }
 button.rec { background:var(--warn); border-color:var(--warn); }
 button.rec.on { animation: pulse 1s infinite; }
@@ -66,3 +66,4 @@ button:disabled { opacity:.4; cursor:default; }
   .stage { max-height:78vh; }
   header { padding:6px 16px; }
 }
+[hidden] { display:none !important; }

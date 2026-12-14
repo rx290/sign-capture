@@ -289,6 +289,21 @@ async function toBase64(blob) {
   return btoa(s).replace(/.{76}/g, "$&\n");
 }
 
+let lastExport = null;
+$("shareBtn").onclick = async () => {
+  const ss = $("sendStatus");
+  if (!lastExport) return;
+  const { blob, name, text } = lastExport;
+  try {
+    const zf = new File([blob], name, { type: "application/zip" });
+    if (navigator.canShare && navigator.canShare({ files: [zf] })) { await navigator.share({ files: [zf], title: name, text }); return; }
+    // Chrome on Android does not share .zip files; a .zip.txt (base64) goes through WhatsApp, and import_capture_zip.py reads it.
+    const tf = new File([await toBase64(blob)], name + ".txt", { type: "text/plain" });
+    if (navigator.canShare && navigator.canShare({ files: [tf] })) { await navigator.share({ files: [tf], title: name, text }); return; }
+    ss.textContent = `Sharing is not available here. Open WhatsApp, attach, Document, and pick ${name} from Downloads.`;
+  } catch (e) { if (e.name !== "AbortError") console.warn(e); }
+};
+
 $("sendBtn").onclick = async () => {
   const ss = $("sendStatus");
   const takes = (await allTakes()).filter(t => $("inclSent").checked || !t.sent).sort((a, b) => a.id < b.id ? -1 : 1);
@@ -300,24 +315,12 @@ $("sendBtn").onclick = async () => {
   const tag = [...signers].join("+").slice(0, 40);
   const name = `psl_capture_${tag}_${stamp().slice(0, 10)}.zip`;
   const text = `PSL capture: ${takes.length} takes from ${[...signers].join(", ")}`;
-  let how = null;
-  try {
-    const zf = new File([blob], name, { type: "application/zip" });
-    if (navigator.canShare && navigator.canShare({ files: [zf] })) { await navigator.share({ files: [zf], title: name, text }); how = "shared"; }
-    else {
-      // Chrome on Android does not share .zip files; a .zip.txt (base64) goes through WhatsApp, and import_capture_zip.py reads it.
-      const tf = new File([await toBase64(blob)], name + ".txt", { type: "text/plain" });
-      if (navigator.canShare && navigator.canShare({ files: [tf] })) { await navigator.share({ files: [tf], title: name, text }); how = "shared as text"; }
-    }
-  } catch (e) {
-    if (e.name === "AbortError") { ss.textContent = "Share cancelled. Nothing was marked as sent."; return; }
-    console.warn(e);
-  }
-  if (!how) { download(blob, name); how = "downloaded"; }
+  // Owner 14 Dec 2026: recordings go to a MEGA upload link. Save the ZIP, then open the link; sharing stays as a fallback.
+  download(blob, name);
+  lastExport = { blob, name, text };
   for (const t of takes) { t.sent = true; await putTake(t); }
-  ss.textContent = how === "downloaded"
-    ? `Saved ${name} to Downloads. Open WhatsApp, chat with Asad, attach, Document, pick this file.`
-    : `Done (${how}): ${takes.length} takes in ${name}.`;
+  ss.textContent = `Saved ${name} (${takes.length} takes). Now tap "Upload to MEGA" and pick this file from Downloads.`;
+  $("megaBtn").hidden = false; $("shareBtn").hidden = false;
   updateSendInfo();
 };
 
