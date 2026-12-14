@@ -62,7 +62,7 @@ pen,قلم(لکھنے-کا-آلہ),ref100,sign-language-translator pk-hfad-1 (CC
 pencil,پینسل,ref100,sign-language-translator pk-hfad-1 (CC BY 4.0),1
 car,کار(گاڑی),ref100,sign-language-translator pk-hfad-1 (CC BY 4.0),1
 bus,بس(گاڑی),ref100,sign-language-translator pk-hfad-1 (CC BY 4.0),1
-bag-noun,بیگ,ref100,sign-language-translator pk-hfad-1 (CC BY 4.0),
+bag-noun,بیگ,ref100,sign-language-translator pk-hfad-1 (CC BY 4.0),1
 hot,گرم,ref100,sign-language-translator pk-hfad-1 (CC BY 4.0),1
 cold,سردی,ref100,sign-language-translator pk-hfad-1 (CC BY 4.0),1
 new,نیا,ref100,sign-language-translator pk-hfad-1 (CC BY 4.0),1
@@ -73,7 +73,7 @@ wrong,غلط,ref100,sign-language-translator pk-hfad-1 (CC BY 4.0),1
 true,سچ,ref100,sign-language-translator pk-hfad-1 (CC BY 4.0),1
 ill,بیمار,ref100,sign-language-translator pk-hfad-1 (CC BY 4.0),1
 busy,مصروف,ref100,sign-language-translator pk-hfad-1 (CC BY 4.0),1
-angry-displeased,ناراض,ref100,sign-language-translator pk-hfad-1 (CC BY 4.0),
+angry-displeased,ناراض,ref100,sign-language-translator pk-hfad-1 (CC BY 4.0),1
 very,بہت,ref100,sign-language-translator pk-hfad-1 (CC BY 4.0),1
 give,دو(دینا),ref100,sign-language-translator pk-hfad-1 (CC BY 4.0),1
 find,ڈھونڈ,ref100,sign-language-translator pk-hfad-1 (CC BY 4.0),1
@@ -95,7 +95,7 @@ cat,بلی,ref100,sign-language-translator pk-hfad-1 (CC BY 4.0),1
 dog,کتا,ref100,sign-language-translator pk-hfad-1 (CC BY 4.0),1
 cow,گائے(جانور),ref100,sign-language-translator pk-hfad-1 (CC BY 4.0),1
 horse,گھوڑا,ref100,sign-language-translator pk-hfad-1 (CC BY 4.0),1
-doctor-physician,طبیب,ref100,sign-language-translator pk-hfad-1 (CC BY 4.0),
+doctor-physician,طبیب,ref100,sign-language-translator pk-hfad-1 (CC BY 4.0),1
 teacher,استاد,ref100,sign-language-translator pk-hfad-1 (CC BY 4.0),1
 student,طالب علم,ref100,sign-language-translator pk-hfad-1 (CC BY 4.0),1
 police-officer,سپاہی,ref100,sign-language-translator pk-hfad-1 (CC BY 4.0),1
@@ -113,19 +113,19 @@ police-officer,سپاہی,ref100,sign-language-translator pk-hfad-1 (CC BY 4.0),
 7,سات,numbers,sign-language-translator pk-hfad-1 (CC BY 4.0),1
 8,آٹھ,numbers,sign-language-translator pk-hfad-1 (CC BY 4.0),1
 9,نو,numbers,sign-language-translator pk-hfad-1 (CC BY 4.0),1
-aaei-came,آئی(آنا),words,sign-language-translator pk-hfad-1 (CC BY 4.0),
+aaei-came,آئی(آنا),words,sign-language-translator pk-hfad-1 (CC BY 4.0),2
 aaein,آئیں,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
 aaey,آئے,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
-aaia-came,آیا(آنا),words,sign-language-translator pk-hfad-1 (CC BY 4.0),
+aaia-came,آیا(آنا),words,sign-language-translator pk-hfad-1 (CC BY 4.0),2
 aao,آؤ,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
-aap-ka-nam-kya-what--hy,,words,sign-language-translator pk-hfad-1 (CC BY 4.0),
+aap-ka-nam-kya-what--hy,,words,sign-language-translator pk-hfad-1 (CC BY 4.0),2
 aaun,آؤں,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
 ab,اب,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
 accounting,حساب,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
 ache,تکلیف,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
 achievement,کامیابی,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
 act-upon,عمل,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
-address-noun,ایڈریس,words,sign-language-translator pk-hfad-1 (CC BY 4.0),
+address-noun,ایڈریس,words,sign-language-translator pk-hfad-1 (CC BY 4.0),2
 admire,پسند,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
 advertisement,اشتہار,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
 aein,ع,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
@@ -134,40 +134,40 @@ age,عمر(مُدت),words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
 air,ہوا(فضا),words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
 airplane,طیارہ,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
 airport,ہوائی اڈہ,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
-alarm-clock,الارم,words,sign-language-translator pk-hfad-1 (CC BY 4.0),
+alarm-clock,الارم,words,sign-language-translator pk-hfad-1 (CC BY 4.0),2
 alayhe-assallam,ؑ,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
 alhamra,الحمرا,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
 alif-mad,آ(حرف),words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
 all,سب,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
-allah-hm-us--pr-rehm-amen,,words,sign-language-translator pk-hfad-1 (CC BY 4.0),
+allah-hm-us--pr-rehm-amen,,words,sign-language-translator pk-hfad-1 (CC BY 4.0),2
 allah,اللہ,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
 allama-iqbal,علامہ اقبال,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
 always,ہمیشہ,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
 am,ہوں,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
 ambulance,ایمبولینس,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
-america-country,امریکہ(ملک),words,sign-language-translator pk-hfad-1 (CC BY 4.0),
+america-country,امریکہ(ملک),words,sign-language-translator pk-hfad-1 (CC BY 4.0),2
 anarkali,انارکلی(جگہ),words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
 and,اور,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
 angel,فرشتہ,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
 anger,غصہ,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
 antonym,متضاد,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
 anxious,بےچین,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
-apna-zati--kam-kro,,words,sign-language-translator pk-hfad-1 (CC BY 4.0),
-apna-zati,اپنا(ذاتی),words,sign-language-translator pk-hfad-1 (CC BY 4.0),
+apna-zati--kam-kro,,words,sign-language-translator pk-hfad-1 (CC BY 4.0),2
+apna-zati,اپنا(ذاتی),words,sign-language-translator pk-hfad-1 (CC BY 4.0),2
 apni,اپنی,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
 apny,اپنے,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
 apostle,رسول,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
-application-request,درخواست,words,sign-language-translator pk-hfad-1 (CC BY 4.0),
+application-request,درخواست,words,sign-language-translator pk-hfad-1 (CC BY 4.0),2
 approval,اجازت,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
 apricot,خوبانی,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
-april-month,اپریل,words,sign-language-translator pk-hfad-1 (CC BY 4.0),
+april-month,اپریل,words,sign-language-translator pk-hfad-1 (CC BY 4.0),2
 are,ہیں,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
 arrogance,غرور,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
 art,فن,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
 asr,عصر(نماز),words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
-assembly-congregation,(اسکول)اسمبلی,words,sign-language-translator pk-hfad-1 (CC BY 4.0),
+assembly-congregation,(اسکول)اسمبلی,words,sign-language-translator pk-hfad-1 (CC BY 4.0),2
 at,پر(پہ),words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
-august-month,اگست,words,sign-language-translator pk-hfad-1 (CC BY 4.0),
+august-month,اگست,words,sign-language-translator pk-hfad-1 (CC BY 4.0),2
 australia,آسٹریلیا,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
 autumn,خزاں,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
 backbiting,چغلی,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
@@ -175,7 +175,7 @@ badshahi-mosque,بادشاہی مسجد,words,sign-language-translator pk-hfad-1
 ballpoint,بال پوائنٹ,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
 balochistan,بلوچستان,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
 bangladesh,بنگلہ دیش,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
-bank-institution,بینک,words,sign-language-translator pk-hfad-1 (CC BY 4.0),
+bank-institution,بینک,words,sign-language-translator pk-hfad-1 (CC BY 4.0),2
 before,پہلے,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
 beg,مانگ(مانگنا),words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
 beggar,فقیر,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
@@ -186,8 +186,8 @@ birthday,سالگرہ,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
 biscuit,بسکٹ,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
 blessing,نعمت,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
 bookshop,بک شاپ,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
-bottle-noun,بوتل,words,sign-language-translator pk-hfad-1 (CC BY 4.0),
-break-pause,بریک(وقفہ),words,sign-language-translator pk-hfad-1 (CC BY 4.0),
+bottle-noun,بوتل,words,sign-language-translator pk-hfad-1 (CC BY 4.0),2
+break-pause,بریک(وقفہ),words,sign-language-translator pk-hfad-1 (CC BY 4.0),2
 bribery,رشوت,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
 brothers-daughter,بھتیجی,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
 brothers-son,بھتیجا,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
@@ -224,9 +224,9 @@ chey,چ,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
 chicken-meat,مرغی کا گوشت,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
 china-clay,چینی(چائنیز) مٹی,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
 china,چین(چائنا),words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
-chips-fries,چپس,words,sign-language-translator pk-hfad-1 (CC BY 4.0),
+chips-fries,چپس,words,sign-language-translator pk-hfad-1 (CC BY 4.0),2
 christian,عیسائی,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
-chuky-have,چکے(چُکے),words,sign-language-translator pk-hfad-1 (CC BY 4.0),
+chuky-have,چکے(چُکے),words,sign-language-translator pk-hfad-1 (CC BY 4.0),2
 city,شہر,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
 classroom,کلاس روم,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
 clay,چکنی مٹی,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
@@ -236,14 +236,14 @@ coconut,ناریل,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
 coffee,کافی(قہوہ),words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
 collection,مجموعہ,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
 college,کالج,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
-company-corporation,کمپنی,words,sign-language-translator pk-hfad-1 (CC BY 4.0),
+company-corporation,کمپنی,words,sign-language-translator pk-hfad-1 (CC BY 4.0),2
 competition,مقابلہ,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
 complaint,شکایت,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
 complete,مکمل,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
 continent,براعظم,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
 conversation,بات,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
 coriander,دھنیا,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
-country-homeland,ملک(وطن),words,sign-language-translator pk-hfad-1 (CC BY 4.0),
+country-homeland,ملک(وطن),words,sign-language-translator pk-hfad-1 (CC BY 4.0),2
 cow-meat,بیف,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
 crocodile,مگرمچھ,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
 crow,کوا,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
@@ -254,7 +254,7 @@ cunning,چالاک,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
 dacoit,ڈاکو,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
 dahi-bhally,دہی بھلے,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
 damage,نقصان,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
-date-calendar,تاریخ,words,sign-language-translator pk-hfad-1 (CC BY 4.0),
+date-calendar,تاریخ,words,sign-language-translator pk-hfad-1 (CC BY 4.0),2
 day-after-tomorrow,پرسوں(مستقبل),words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
 december,دسمبر,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
 decent,شریف(مہذب),words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
@@ -272,8 +272,8 @@ diary,ڈائری,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
 dikha,دیکھا,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
 discipline,نظم و ضبط,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
 do-chashmi-heh,ھ,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
-does-krta,کرتا(فعل-مضارع),words,sign-language-translator pk-hfad-1 (CC BY 4.0),
-does-krti,کرتی(فعل-مضارع),words,sign-language-translator pk-hfad-1 (CC BY 4.0),
+does-krta,کرتا(فعل-مضارع),words,sign-language-translator pk-hfad-1 (CC BY 4.0),2
+does-krti,کرتی(فعل-مضارع),words,sign-language-translator pk-hfad-1 (CC BY 4.0),2
 donkey-cart,گدھا گاڑی,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
 donkey,گدھا,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
 drama,ڈرامہ,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
@@ -289,12 +289,12 @@ embarrassed,شرمندگی,words,sign-language-translator pk-hfad-1 (CC BY 4.0),
 emergency,ایمرجنسی,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
 enemy,دشمنی,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
 england,انگلینڈ,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
-english-language,انگریزی,words,sign-language-translator pk-hfad-1 (CC BY 4.0),
+english-language,انگریزی,words,sign-language-translator pk-hfad-1 (CC BY 4.0),2
 eraser,ربڑ(مٹانے-والا),words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
 ethnicity,نسل,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
-eve-first-woman,حضرت حوا,words,sign-language-translator pk-hfad-1 (CC BY 4.0),
+eve-first-woman,حضرت حوا,words,sign-language-translator pk-hfad-1 (CC BY 4.0),2
 examination,امتحان,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
-excuse-justification,بہانہ,words,sign-language-translator pk-hfad-1 (CC BY 4.0),
+excuse-justification,بہانہ,words,sign-language-translator pk-hfad-1 (CC BY 4.0),2
 exhibition,نمائش,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
 extravagant,فضول خرچ,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
 factory,فیکٹری,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
@@ -326,19 +326,19 @@ fool,بےوقوف,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
 foundation,بنیاد,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
 founder,بانی,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
 fraud,فراڈ,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
-free-at-liberty,آزاد,words,sign-language-translator pk-hfad-1 (CC BY 4.0),
+free-at-liberty,آزاد,words,sign-language-translator pk-hfad-1 (CC BY 4.0),2
 freedom,آزادی,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
 friday,جمعہ,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
 frock,فراک,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
 frog,مینڈک,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
 from,سے,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
 fun,مزہ,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
-ga-will,گا(مستقبل),words,sign-language-translator pk-hfad-1 (CC BY 4.0),
+ga-will,گا(مستقبل),words,sign-language-translator pk-hfad-1 (CC BY 4.0),2
 gaein,غ,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
 gangster,بدمعاش,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
 garden,باغ,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
 garlic,لہسن,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
-gate-noun,گیٹ,words,sign-language-translator pk-hfad-1 (CC BY 4.0),
+gate-noun,گیٹ,words,sign-language-translator pk-hfad-1 (CC BY 4.0),2
 gei,گئی,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
 gey,گئے,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
 gi,گی,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
@@ -351,12 +351,12 @@ gol-heh,ہ,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
 gold,سونا(دھات),words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
 government,گورنمنٹ,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
 grape,انگور,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
-grave-burial,قبر,words,sign-language-translator pk-hfad-1 (CC BY 4.0),
+grave-burial,قبر,words,sign-language-translator pk-hfad-1 (CC BY 4.0),2
 graveyard,قبرستان,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
 greed,لالچی,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
 green-chilli,ہری مرچ,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
 grey,گرے(رنگ),words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
-ground-land,میدان,words,sign-language-translator pk-hfad-1 (CC BY 4.0),
+ground-land,میدان,words,sign-language-translator pk-hfad-1 (CC BY 4.0),2
 guardianship,امانت,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
 guava,امرود,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
 gujarat,گجرات,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
@@ -370,8 +370,8 @@ half-an-hour,آدھا گھنٹہ,words,sign-language-translator pk-hfad-1 (CC BY
 happiness,خوش,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
 happy-talk,خوش کلامی,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
 hard-work,محنت,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
-has-chuka,چکا(چُکا),words,sign-language-translator pk-hfad-1 (CC BY 4.0),
-has-chuki,چکی(چُکی),words,sign-language-translator pk-hfad-1 (CC BY 4.0),
+has-chuka,چکا(چُکا),words,sign-language-translator pk-hfad-1 (CC BY 4.0),2
+has-chuki,چکی(چُکی),words,sign-language-translator pk-hfad-1 (CC BY 4.0),2
 hate,نفرت,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
 hazrat-abu-bakr,حضرت ابوبکر,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
 hazrat-adam,آدم(پیغمبر),words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
@@ -380,22 +380,22 @@ hazrat-muhammad,حضرت محمد,words,sign-language-translator pk-hfad-1 (CC B
 hazrat-omar,حضرت عمر,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
 hazrat-osman,حضرت عثمان,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
 heart-broken,غمگین,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
-heat-noun,گرمی,words,sign-language-translator pk-hfad-1 (CC BY 4.0),
+heat-noun,گرمی,words,sign-language-translator pk-hfad-1 (CC BY 4.0),2
 heaven,جنت,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
 hell,جہنم,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
 hindu,ہندو,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
-hm-we--aaein,,words,sign-language-translator pk-hfad-1 (CC BY 4.0),
-hm-we--jaein-gy,,words,sign-language-translator pk-hfad-1 (CC BY 4.0),
+hm-we--aaein,,words,sign-language-translator pk-hfad-1 (CC BY 4.0),2
+hm-we--jaein-gy,,words,sign-language-translator pk-hfad-1 (CC BY 4.0),2
 hmara,ہمارا,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
 hmari-zban-ki-grh-khol,,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
 hmari,ہماری,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
-hmary-ilm-mein-in--azafh-amen,,words,sign-language-translator pk-hfad-1 (CC BY 4.0),
+hmary-ilm-mein-in--azafh-amen,,words,sign-language-translator pk-hfad-1 (CC BY 4.0),2
 hmary,ہمارے,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
 holiday,چھٹی(تعطیل),words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
 hostel,ہاسٹل,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
 hotel,ہوٹل,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
 hurry,جلدی,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
-i-me,میں(متکلم),words,sign-language-translator pk-hfad-1 (CC BY 4.0),
+i-me,میں(متکلم),words,sign-language-translator pk-hfad-1 (CC BY 4.0),2
 icecream,آئس کریم,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
 identity-card,شناختی کارڈ,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
 ignore,نظر انداز,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
@@ -406,13 +406,13 @@ include,شامل,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
 indeed,یقینا,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
 india,انڈیا,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
 infidel,کافر,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
-inflation-economic,مہنگائی,words,sign-language-translator pk-hfad-1 (CC BY 4.0),
+inflation-economic,مہنگائی,words,sign-language-translator pk-hfad-1 (CC BY 4.0),2
 information,معلومات,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
 ink,سیاہی(قلم),words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
 interesting,دلچسپی,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
 iran,ایران,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
 iraq,عراق,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
-iron-metal,لوہا,words,sign-language-translator pk-hfad-1 (CC BY 4.0),
+iron-metal,لوہا,words,sign-language-translator pk-hfad-1 (CC BY 4.0),2
 irrigation,آب پاشی,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
 is,ہے,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
 isha,عشاء,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
@@ -431,7 +431,7 @@ jeem,ج,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
 jhelum,جہلم,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
 jihad,جہاد,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
 joke,لطیفہ,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
-judge-noun,جج,words,sign-language-translator pk-hfad-1 (CC BY 4.0),
+judge-noun,جج,words,sign-language-translator pk-hfad-1 (CC BY 4.0),2
 july,جولائی,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
 june,جون,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
 jungle,جنگل,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
@@ -449,7 +449,7 @@ khhey,خ,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
 khyber-pakhtunkhwa,خیبر پختونخوا,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
 krein,کریں,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
 kro,کرو,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
-krty-do,کرتے(فعل-مضارع),words,sign-language-translator pk-hfad-1 (CC BY 4.0),
+krty-do,کرتے(فعل-مضارع),words,sign-language-translator pk-hfad-1 (CC BY 4.0),2
 krun,کروں,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
 kry,کرے,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
 kuwait,کویت,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
@@ -460,23 +460,23 @@ lawyer,وکیل,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
 lazy,سست,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
 lemon,لیموں,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
 lentil,دال,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
-liberty-place,لیبرٹی(جگہ),words,sign-language-translator pk-hfad-1 (CC BY 4.0),
+liberty-place,لیبرٹی(جگہ),words,sign-language-translator pk-hfad-1 (CC BY 4.0),2
 library,لائبریری,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
 limestone,چونا پتھر,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
 lion,شیر,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
-liy-for,لیے(حرف-اضافت),words,sign-language-translator pk-hfad-1 (CC BY 4.0),
+liy-for,لیے(حرف-اضافت),words,sign-language-translator pk-hfad-1 (CC BY 4.0),2
 loan,ادھار,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
 maghrib,مغرب(نماز),words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
-main-i--aaun,,words,sign-language-translator pk-hfad-1 (CC BY 4.0),
+main-i--aaun,,words,sign-language-translator pk-hfad-1 (CC BY 4.0),2
 male,مرد,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
 mamon,ماموں,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
-march-month,مارچ(مہینہ),words,sign-language-translator pk-hfad-1 (CC BY 4.0),
+march-month,مارچ(مہینہ),words,sign-language-translator pk-hfad-1 (CC BY 4.0),2
 masculine,مذکر,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
 maternal-grandfather,نانا,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
 maternal-grandmother,نانی,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
-may-month,مئی,words,sign-language-translator pk-hfad-1 (CC BY 4.0),
+may-month,مئی,words,sign-language-translator pk-hfad-1 (CC BY 4.0),2
 medication,دوا,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
-meeting-noun,میٹنگ,words,sign-language-translator pk-hfad-1 (CC BY 4.0),
+meeting-noun,میٹنگ,words,sign-language-translator pk-hfad-1 (CC BY 4.0),2
 melon,خربوزہ,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
 mera,میرا,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
 mercy,رحم,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
@@ -485,10 +485,10 @@ mery,میرے,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
 meter-rod,سکیل(فٹا),words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
 middle,درمیان,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
 minar-e-pakistan,مینار پاکستان,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
-minute-unit-of-time,منٹ(وقت),words,sign-language-translator pk-hfad-1 (CC BY 4.0),
+minute-unit-of-time,منٹ(وقت),words,sign-language-translator pk-hfad-1 (CC BY 4.0),2
 miser,کنجوس,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
 mmani,ممانی,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
-monitor-prefect,مانیٹر,words,sign-language-translator pk-hfad-1 (CC BY 4.0),
+monitor-prefect,مانیٹر,words,sign-language-translator pk-hfad-1 (CC BY 4.0),2
 monkey,بندر,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
 monotheism,توحید,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
 month,مہینہ,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
@@ -516,23 +516,23 @@ not,نہیں,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
 notebook,کاپی,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
 ny,نے,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
 obedience,اطاعت,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
-of-ki,کی(حرف-اضافت),words,sign-language-translator pk-hfad-1 (CC BY 4.0),
-of-ky,کے(حرف-اضافت),words,sign-language-translator pk-hfad-1 (CC BY 4.0),
+of-ki,کی(حرف-اضافت),words,sign-language-translator pk-hfad-1 (CC BY 4.0),2
+of-ky,کے(حرف-اضافت),words,sign-language-translator pk-hfad-1 (CC BY 4.0),2
 office,آفس,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
 okra,بھنڈی,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
 old-man,بوڑھا,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
 old-woman,بوڑھی,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
 onion,پیاز,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
-orange-color,نارنجی(رنگ),words,sign-language-translator pk-hfad-1 (CC BY 4.0),
-orange-fruit,مالٹا,words,sign-language-translator pk-hfad-1 (CC BY 4.0),
+orange-color,نارنجی(رنگ),words,sign-language-translator pk-hfad-1 (CC BY 4.0),2
+orange-fruit,مالٹا,words,sign-language-translator pk-hfad-1 (CC BY 4.0),2
 owl,الو,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
 owner,مالک,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
 pakistan-studies,مطالعہ پاکستان,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
 parrot,طوطا,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
-pass-succeed,پاس(کامیاب),words,sign-language-translator pk-hfad-1 (CC BY 4.0),
+pass-succeed,پاس(کامیاب),words,sign-language-translator pk-hfad-1 (CC BY 4.0),2
 paternal-grandfather,دادا,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
 paternal-grandmother,دادی,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
-patient-sick,مریض,words,sign-language-translator pk-hfad-1 (CC BY 4.0),
+patient-sick,مریض,words,sign-language-translator pk-hfad-1 (CC BY 4.0),2
 peacock,مور,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
 penalty,جرمانہ,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
 perhaps,شاید,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
@@ -545,7 +545,7 @@ pineapple,انناس,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
 pink,گلابی,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
 place,جگہ,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
 plants,پودے,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
-play-sports,کھیل,words,sign-language-translator pk-hfad-1 (CC BY 4.0),
+play-sports,کھیل,words,sign-language-translator pk-hfad-1 (CC BY 4.0),2
 pleasant,خوشگوار,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
 plural,جمع,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
 poet,شاعر,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
@@ -581,20 +581,20 @@ rawalpindi,راولپنڈی,words,sign-language-translator pk-hfad-1 (CC BY 4.0)
 rebellion,بغاوت,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
 reconcile,صلح,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
 red-chilli,لال مرچ,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
-relative-family,رشتہ دار,words,sign-language-translator pk-hfad-1 (CC BY 4.0),
+relative-family,رشتہ دار,words,sign-language-translator pk-hfad-1 (CC BY 4.0),2
 relax,آرام,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
 respect,عزت,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
 responsible,ذمہ دار,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
 restaurant,ریسٹورینٹ,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
 result,رزلٹ,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
-reward-spiritual,ثواب,words,sign-language-translator pk-hfad-1 (CC BY 4.0),
-rha--ing-auxiliary-verb,رہا(امدادی-فعل),words,sign-language-translator pk-hfad-1 (CC BY 4.0),
-rhi--ing-auxiliary-verb,رہی(امدادی-فعل),words,sign-language-translator pk-hfad-1 (CC BY 4.0),
-rhin--ing-auxiliary-verb,رہیں(امدادی-فعل),words,sign-language-translator pk-hfad-1 (CC BY 4.0),
-rho--ing-auxiliary-verb,رہو(امدادی-فعل),words,sign-language-translator pk-hfad-1 (CC BY 4.0),
-rhy--ing-auxiliary-verb,رہے(امدادی-فعل),words,sign-language-translator pk-hfad-1 (CC BY 4.0),
+reward-spiritual,ثواب,words,sign-language-translator pk-hfad-1 (CC BY 4.0),2
+rha--ing-auxiliary-verb,رہا(امدادی-فعل),words,sign-language-translator pk-hfad-1 (CC BY 4.0),2
+rhi--ing-auxiliary-verb,رہی(امدادی-فعل),words,sign-language-translator pk-hfad-1 (CC BY 4.0),2
+rhin--ing-auxiliary-verb,رہیں(امدادی-فعل),words,sign-language-translator pk-hfad-1 (CC BY 4.0),2
+rho--ing-auxiliary-verb,رہو(امدادی-فعل),words,sign-language-translator pk-hfad-1 (CC BY 4.0),2
+rhy--ing-auxiliary-verb,رہے(امدادی-فعل),words,sign-language-translator pk-hfad-1 (CC BY 4.0),2
 rickshaw,رکشہ,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
-right-entitlement,حق,words,sign-language-translator pk-hfad-1 (CC BY 4.0),
+right-entitlement,حق,words,sign-language-translator pk-hfad-1 (CC BY 4.0),2
 right-now,ابھی,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
 river,دریا,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
 rrey,ڑ,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
@@ -612,7 +612,7 @@ school-canteen,اسکول کینٹین,words,sign-language-translator pk-hfad-1 
 science,سائنس,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
 sea,سمندر,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
 search,تلاش,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
-second-unit-of-time,سیکنڈ,words,sign-language-translator pk-hfad-1 (CC BY 4.0),
+second-unit-of-time,سیکنڈ,words,sign-language-translator pk-hfad-1 (CC BY 4.0),2
 security-guard,چوکیدار,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
 selfishness,خودغرض,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
 servant,نوکر,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
@@ -621,7 +621,7 @@ shame,شرم,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
 sharpener,شارپنر,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
 sheen,ش,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
 sheikhupura,شیخوپورہ,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
-ship-boat,بحری جہاز,words,sign-language-translator pk-hfad-1 (CC BY 4.0),
+ship-boat,بحری جہاز,words,sign-language-translator pk-hfad-1 (CC BY 4.0),2
 shirt,شرٹ,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
 shut,بند(منقطع),words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
 sialkot,سیالکوٹ,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
@@ -642,8 +642,8 @@ spectacle,تماشا,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
 spinach,پالک,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
 spoiled,خراب,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
 sports,اسپورٹس,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
-spring-season,بہار,words,sign-language-translator pk-hfad-1 (CC BY 4.0),
-spring-water-basin,چشمہ(فوارہ),words,sign-language-translator pk-hfad-1 (CC BY 4.0),
+spring-season,بہار,words,sign-language-translator pk-hfad-1 (CC BY 4.0),2
+spring-water-basin,چشمہ(فوارہ),words,sign-language-translator pk-hfad-1 (CC BY 4.0),2
 spy,جاسوس,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
 stadium,اسٹیڈیم,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
 staffroom,سٹاف روم,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
@@ -687,15 +687,15 @@ tomb,مزار,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
 tools,آلات,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
 tortoise,کچھوا,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
 tractor,ٹریکٹر,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
-train-vehicle,ٹرین,words,sign-language-translator pk-hfad-1 (CC BY 4.0),
+train-vehicle,ٹرین,words,sign-language-translator pk-hfad-1 (CC BY 4.0),2
 transform,تبدیل,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
 tree,درخت,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
 trouble,مصیبت,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
 trousers,پتلون,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
-turkey-country,ترکی,words,sign-language-translator pk-hfad-1 (CC BY 4.0),
+turkey-country,ترکی,words,sign-language-translator pk-hfad-1 (CC BY 4.0),2
 tv,ٹی وی,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
 unhappy,اداس,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
-uniform-costume,یونیفارم,words,sign-language-translator pk-hfad-1 (CC BY 4.0),
+uniform-costume,یونیفارم,words,sign-language-translator pk-hfad-1 (CC BY 4.0),2
 university,یونیورسٹی,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
 unnecessary,فضول,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
 unoccupied,فارغ,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
@@ -704,11 +704,11 @@ untruth,جھوٹ,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
 unwell,بے حال,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
 upset,پریشان,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
 urdu,اردو,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
-us-we,ہمیں,words,sign-language-translator pk-hfad-1 (CC BY 4.0),
+us-we,ہمیں,words,sign-language-translator pk-hfad-1 (CC BY 4.0),2
 van,وین,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
 various,مختلف,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
 vegetables,سبزی,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
-verse-quran,آیت,words,sign-language-translator pk-hfad-1 (CC BY 4.0),
+verse-quran,آیت,words,sign-language-translator pk-hfad-1 (CC BY 4.0),2
 volcano,آتش فشاں,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
 washroom,واش روم,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
 watermelon,تربوز,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
@@ -717,13 +717,13 @@ wealth,دولت,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
 weather,موسم,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
 wedding,شادی,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
 week,ہفتہ(سات-دن),words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
-welcome-reception,استقبال,words,sign-language-translator pk-hfad-1 (CC BY 4.0),
+welcome-reception,استقبال,words,sign-language-translator pk-hfad-1 (CC BY 4.0),2
 whom,کس(سوال),words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
 wise,عقلمند,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
 with,ساتھ,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
-wo-aaei-came,,words,sign-language-translator pk-hfad-1 (CC BY 4.0),
+wo-aaei-came,,words,sign-language-translator pk-hfad-1 (CC BY 4.0),2
 wo-aaey,,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
-wo-aaia-came,,words,sign-language-translator pk-hfad-1 (CC BY 4.0),
+wo-aaia-came,,words,sign-language-translator pk-hfad-1 (CC BY 4.0),2
 wo-gia-tha,,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
 word,لفظ,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1
 workout,ورزش,words,sign-language-translator pk-hfad-1 (CC BY 4.0),1

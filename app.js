@@ -90,8 +90,10 @@ function buildList() {
   const batch = $("batch").value;
   if (batch === "all") list = words.slice();
   else if (batch === "ref") list = words.filter(w => w.group === "ref100");
-  // All words with a reference clip (owner 14 Dec 2026): Reference 100 first, then the rest in file order.
-  else if (batch === "refall") list = words.filter(w => w.group === "ref100").concat(words.filter(w => w.clip === "1" && w.group !== "ref100"));
+  // All words with a reference clip (owner 14 Dec 2026): Reference 100 first, then clip "1", then clip "2" (matched later),
+  // each in file order, so the list position equals the number of the clip file on MEGA (001 to 738).
+  else if (batch === "refall") list = words.filter(w => w.group === "ref100")
+    .concat(words.filter(w => w.clip === "1" && w.group !== "ref100"), words.filter(w => w.clip === "2" && w.group !== "ref100"));
   else {
     list = words.filter(w => BASIC_GROUPS.includes(w.group));
     for (const x of BASIC_EXTRA) { const w = words.find(w => w.word === x); if (w && !list.includes(w)) list.push(w); }
