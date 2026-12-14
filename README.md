@@ -11,7 +11,7 @@ The page runs MediaPipe Holistic (bundled in `vendor/`, Apache-2.0) in the brows
 Flow:
 
 1. Consent screen in English and Urdu. Adults (18+) only. A signer code instead of a real name, region, device and role: learner (default), Deaf signer or interpreter.
-2. Word card: the word, its Urdu form when the list has one, and a progress counter. The first batch is 100 basic words; "All words" is in Settings.
+2. Word card: the word, its Urdu form when the list has one, and a progress counter. The first batch is "Reference 100": 100 everyday words that each have an open-licence reference clip (pk-hfad-1, CC BY 4.0, group "ref100" in words.csv). "Basic 100" and "All words" are in Settings.
 3. Record: 3-2-1 countdown, then the take stops by itself after the set time (default 4 seconds). Default 3 takes per word, then the next word comes up.
 4. Quality check: a take is rejected with a message when hands are visible in less than half of the frames. Re-take deletes the last take of the current word and records again.
 5. Hands-free mode (Settings) starts the next take by itself after a good one, for recording alone with the phone on a tripod.

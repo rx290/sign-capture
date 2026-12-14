@@ -6,7 +6,7 @@
 //   review.csv             id,mark (good / bad) when takes were reviewed
 //   manifest.json          app name, version, export time, take count
 
-export const APP_VERSION = "2026-12-04";
+export const APP_VERSION = "2026-12-14";
 export const K = 115;   // 33 pose + 21 left hand + 21 right hand + 40 face points (psl/landmarks.py)
 export const FIELDS = ["id", "label", "signer", "dataset", "frames", "hand_frac", "error", "region", "device", "created"];
 export const REGIONS = ["punjab", "sindh", "kp", "balochistan", "gb", "ajk", "islamabad", "other"];

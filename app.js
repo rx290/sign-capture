@@ -9,6 +9,8 @@ const FPS = 15, MIN_HAND = 0.5;
 // Basic batch: words.csv has no "basic" group, so the first batch is the everyday + numbers + adjectives groups (97 words)
 // plus three common words from the main list. Order inside the batch follows words.csv.
 const BASIC_GROUPS = ["everyday", "numbers", "adjectives"], BASIC_EXTRA = ["aap", "boy", "book"];
+// Reference 100 (default for new recorders): the words.csv rows in group "ref100", in file order. Each has an open-licence
+// reference clip (pk-hfad-1, CC BY 4.0) shared with recorders as 001_word.mp4 ... 100_word.mp4 in this same order.
 // A reference link is shown only when words.csv itself has a url column with a psl.org.pk word page. Nothing is fetched or embedded.
 const REF_OK = /^https:\/\/(www\.)?psl\.org\.pk\//;
 
@@ -87,6 +89,7 @@ async function loadWords() {
 function buildList() {
   const batch = $("batch").value;
   if (batch === "all") list = words.slice();
+  else if (batch === "ref") list = words.filter(w => w.group === "ref100");
   else {
     list = words.filter(w => BASIC_GROUPS.includes(w.group));
     for (const x of BASIC_EXTRA) { const w = words.find(w => w.word === x); if (w && !list.includes(w)) list.push(w); }
