@@ -137,6 +137,13 @@ $("jump").onchange = () => {
 };
 
 // ---------- settings ----------
+// 14 Dec: owner chose all 738 words for every recorder. Move anyone still on "Reference 100" to "refall" once,
+// keeping their place (refall starts with the same 100 words in the same order).
+if (!ls.get("mig.refall", false)) {
+  const b = ls.get("batch", null);
+  if (b === null || b === "ref") { ls.set("batch", "refall"); const p = ls.get("pos.ref", null); if (p !== null) ls.set("pos.refall", p); }
+  ls.set("mig.refall", true);
+}
 for (const id of ["facing", "secs", "target", "batch"]) {
   const v = ls.get(id, null); if (v !== null) $(id).value = v;
   $(id).onchange = () => { ls.set(id, $(id).value); if (id === "batch") { buildList(); show(); } else if (id === "target") show(); else if (id === "facing" && stream) startCamera(); };
