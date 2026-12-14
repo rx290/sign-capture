@@ -90,6 +90,8 @@ function buildList() {
   const batch = $("batch").value;
   if (batch === "all") list = words.slice();
   else if (batch === "ref") list = words.filter(w => w.group === "ref100");
+  // All words with a reference clip (owner 14 Dec 2026): Reference 100 first, then the rest in file order.
+  else if (batch === "refall") list = words.filter(w => w.group === "ref100").concat(words.filter(w => w.clip === "1" && w.group !== "ref100"));
   else {
     list = words.filter(w => BASIC_GROUPS.includes(w.group));
     for (const x of BASIC_EXTRA) { const w = words.find(w => w.word === x); if (w && !list.includes(w)) list.push(w); }
