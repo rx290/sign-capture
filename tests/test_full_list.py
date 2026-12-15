@@ -6,7 +6,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 H = functools.partial(http.server.SimpleHTTPRequestHandler, directory=ROOT)
 H.log_message = lambda *a, **k: None
 srv = http.server.ThreadingHTTPServer(("127.0.0.1", 8799), H); threading.Thread(target=srv.serve_forever, daemon=True).start()
-URL = "http://127.0.0.1:8799/index.html?list=full&cpu"
+URL = os.environ.get("URL", "http://127.0.0.1:8799/index.html?list=full&cpu")
 items = json.load(open(ROOT + "/list788.json"))["items"]
 ok = True
 def check(name, cond, info=""):
