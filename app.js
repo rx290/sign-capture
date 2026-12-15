@@ -22,6 +22,15 @@ const ls = {
   set(k, v) { try { localStorage.setItem("sc." + k, JSON.stringify(v)); } catch { /* private mode */ } },
 };
 
+// Full list (owner 15 Dec 2026): one signer walks all signs in a fixed order: phase 1 = the 50 stage-1 words, phase 2 = the signs
+// used in the Ensei app, phase 3 = the rest of pk-hfad-1 (788 signs). list788.json is built by tools/build_list788.py.
+const PHASES = { 1: "Phase 1: stage-1 words", 2: "Phase 2: Ensei app signs", 3: "Phase 3: the rest" };
+const MIN_PER_SIGN = 6;
+let full = null, fullP = null;
+const loadFull = () => fullP || (fullP = fetch("list788.json").then(r => { if (!r.ok) throw new Error("list788.json " + r.status); return r.json(); })
+  .then(d => { full = d.items.map(e => ({ word: e.en, label: e.label, urdu: e.ur, roman: "", group: "", url: "", phase: e.phase, clip: e.clip, hfad: e.hfad, alt: e.alt })); return full; })
+  .catch(e => { fullP = null; throw e; }));
+
 let consent = null, words = [], list = [], pos = 0, counts = {}, holistic = null, holisticP = null, stream = null, wake = null;
 let recording = false, busy = false, frames = [], lastTake = null, lastT = 0, cancelHandsfree = null, rate = 0, rateN = 0, rateT0 = 0;
 
@@ -70,6 +79,7 @@ async function start(c) {
   $("who").textContent = `${c.signer} | ${c.role} | ${c.region}`;
   $("consentCard").classList.add("hidden"); $("workCard").classList.remove("hidden");
   if (!words.length) { status("Loading the word list ..."); try { await wordsP; } catch { /* reported at boot */ } }
+  if ($("batch").value === "full") { try { await loadFull(); } catch (e) { status("Could not load the full list: " + e.message, "bad"); $("batch").value = "refall"; ls.set("batch", "refall"); } }
   await refreshCounts(); buildList(); show(); updateSendInfo(); status("");
   loadHolistic().catch(() => {});      // warm up in the background
 }
@@ -83,7 +93,7 @@ $("wipeBtn").onclick = async () => {
 // ---------- words ----------
 async function loadWords() {
   const rows = parseCsv(await (await fetch("words.csv")).text());
-  words = rows.filter(r => r.word).map(r => ({ word: r.word, label: safe(r.word), urdu: r.urdu || "", roman: r.roman || "", group: r.group || "",
+  words = rows.filter(r => r.word).map(r => ({ word: r.word, label: safe(r.word), urdu: r.urdu || "", roman: r.roman || "", group: r.group || "", clip: r.clip || "",
     url: REF_OK.test(r.url || "") ? r.url : "" }));
   const dl = $("wordList"); dl.innerHTML = "";
   for (const w of words) dl.appendChild(new Option(w.word));
@@ -91,7 +101,8 @@ async function loadWords() {
 
 function buildList() {
   const batch = $("batch").value;
-  if (batch === "all") list = words.slice();
+  if (batch === "full") list = full ? full.slice() : [];
+  else if (batch === "all") list = words.slice();
   else if (batch === "ref") list = words.filter(w => w.group === "ref100");
   // All words with a reference clip (owner 14 Dec 2026): Reference 100 first, then clip "1", then clip "2" (matched later),
   // each in file order, so the list position equals the number of the clip file on MEGA (001 to 738).
@@ -105,6 +116,7 @@ function buildList() {
   pos = Math.min(ls.get("pos." + batch, 0), list.length - 1);
   // start at the first word that still needs takes
   const target = +$("target").value;
+  if (batch === "full") { const i = list.findIndex(w => (counts[w.label] || 0) < target); pos = i >= 0 ? i : 0; return; }   // always resume at the first sign still needing takes
   if ((counts[list[pos]?.label] || 0) >= target) { const i = list.findIndex(w => (counts[w.label] || 0) < target); if (i >= 0) pos = i; }
 }
 
@@ -127,13 +139,29 @@ function show() {
   $("batchBar").style.width = (100 * done / list.length).toFixed(1) + "%";
   $("batchText").textContent = `Word ${pos + 1} of ${list.length}. Finished: ${done} of ${list.length} words (${target} takes each).`;
   $("retakeBtn").disabled = !(lastTake && lastTake.label === w.label);
+  showFull(w, target);
+}
+function showFull(w, target) {
+  const on = !!w.phase, a = $("refLink"); $("fullInfo").classList.toggle("hidden", !on);
+  if (!on) { a.textContent = "open reference"; return; }
+  const dn = x => (counts[x.label] || 0) >= target, tot = list.length, done = list.filter(dn).length;
+  const per = p => { const l = list.filter(x => x.phase === p); return `${l.filter(dn).length} / ${l.length}`; };
+  $("wordEn").textContent = pretty(w.word) + (w.alt && w.alt.toLowerCase() !== pretty(w.word).toLowerCase() ? "  (" + w.alt + ")" : "");
+  $("fullPhase").textContent = `${PHASES[w.phase]}. Sign ${pos + 1} of ${tot}.`;
+  $("fullProg").textContent = `Done ${done} / ${tot}. Phase 1 ${per(1)}, phase 2 ${per(2)}, phase 3 ${per(3)}. (${tot} = the 788 pk-hfad signs + ${tot - 788} stage-1 words that are not in it.)`;
+  const left = tot - done;
+  $("fullHours").textContent = `About ${(left * MIN_PER_SIGN / 60).toFixed(1)} h left (${left} signs x ${MIN_PER_SIGN} min). All ${tot} signs: about ${Math.round(tot * MIN_PER_SIGN / 60)} h.`;
+  const n = [];
+  if (w.clip) { a.href = w.clip; a.textContent = "open reference video"; a.classList.remove("hidden"); n.push("Watch the pk-hfad reference video (opens GitHub: public CC BY 4.0 release, one signer from Hamza Foundation Academy), then copy the sign."); }
+  if (w.phase === 1) n.push("Stage-1 word: learn the sign from the FESF dictionary (psl.org.pk) in your own browser or on the lab PC, as in the recording brief. Do not copy FESF videos anywhere.");
+  $("fullRef").textContent = n.join(" ");
 }
 function go(d) { if (recording || busy) return; pos = (pos + d + list.length) % list.length; lastTake = null; show(); status(""); }
 $("nextBtn").onclick = () => go(1);
 $("prevBtn").onclick = () => go(-1);
 $("jump").onchange = () => {
   const q = $("jump").value.trim().toLowerCase(); if (!q) return;
-  let i = list.findIndex(w => w.word === q);
+  let i = list.findIndex(w => w.word === q || w.label === safe(q));
   if (i < 0) { const w = words.find(w => w.word === q); if (w) { $("batch").value = "all"; ls.set("batch", "all"); buildList(); i = list.indexOf(w); } }
   if (i >= 0) { pos = i; lastTake = null; show(); }
   $("jump").value = "";
@@ -147,9 +175,10 @@ if (!ls.get("mig.refall", false)) {
   if (b === null || b === "ref") { ls.set("batch", "refall"); const p = ls.get("pos.ref", null); if (p !== null) ls.set("pos.refall", p); }
   ls.set("mig.refall", true);
 }
+if (new URLSearchParams(location.search).get("list") === "full") ls.set("batch", "full");   // link for the full-list signer: ?list=full
 for (const id of ["facing", "secs", "target", "batch"]) {
   const v = ls.get(id, null); if (v !== null) $(id).value = v;
-  $(id).onchange = () => { ls.set(id, $(id).value); if (id === "batch") { buildList(); show(); } else if (id === "target") show(); else if (id === "facing" && stream) startCamera(); };
+  $(id).onchange = async () => { ls.set(id, $(id).value); if (id === "batch") { if ($("batch").value === "full") { try { await loadFull(); } catch (e) { status("Could not load the full list: " + e.message, "bad"); $("batch").value = "refall"; ls.set("batch", "refall"); } } buildList(); show(); } else if (id === "target") show(); else if (id === "facing" && stream) startCamera(); };
 }
 $("handsfree").checked = ls.get("handsfree", false);
 $("handsfree").onchange = () => ls.set("handsfree", $("handsfree").checked);
