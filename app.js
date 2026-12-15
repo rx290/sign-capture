@@ -13,6 +13,9 @@ const BASIC_GROUPS = ["everyday", "numbers", "adjectives"], BASIC_EXTRA = ["aap"
 // reference clip (pk-hfad-1, CC BY 4.0) shared with recorders as 001_word.mp4 ... 100_word.mp4 in this same order.
 // A reference link is shown only when words.csv itself has a url column with a psl.org.pk word page. Nothing is fetched or embedded.
 const REF_OK = /^https:\/\/(www\.)?psl\.org\.pk\//;
+// Owner's MEGA file request link (upload-only: uploaders cannot see or download anything in the account).
+// Change it here only. No MEGA login, session key or token may ever go in this repo: the page is public.
+const MEGA_UPLOAD_URL = "https://mega.nz/filerequest/xd0BjLJWfr0";
 
 const ls = {
   get(k, d) { try { const v = localStorage.getItem("sc." + k); return v === null ? d : JSON.parse(v); } catch { return d; } },
@@ -324,13 +327,21 @@ $("sendBtn").onclick = async () => {
   const consents = (await allConsent()).filter(c => signers.has(c.signer));
   const blob = await buildZip(takes, consents);
   const tag = [...signers].join("+").slice(0, 40);
-  const name = `psl_capture_${tag}_${stamp().slice(0, 10)}.zip`;
+  // Name = signer code(s) + date + session number of that day on this phone. Signer codes only, never real names.
+  const day = localIso().slice(0, 10), sk = `sess.${tag}.${day}`, sn = ls.get(sk, 0) + 1;
+  ls.set(sk, sn);
+  const name = `psl_capture_${tag}_${day}_s${String(sn).padStart(2, "0")}.zip`;
   const text = `PSL capture: ${takes.length} takes from ${[...signers].join(", ")}`;
   // Owner 14 Dec 2026: recordings go to a MEGA upload link. Save the ZIP, then open the link; sharing stays as a fallback.
   download(blob, name);
   lastExport = { blob, name, text };
   for (const t of takes) { t.sent = true; await putTake(t); }
-  ss.textContent = `Saved ${name} (${takes.length} takes). Now tap "Upload to MEGA" and pick this file from Downloads.`;
+  ss.textContent = "";
+  const en = document.createElement("span"), ur = document.createElement("span");
+  en.textContent = `Saved ${name} (${takes.length} takes). Now tap "Upload to MEGA", tap Add, and pick this file from Downloads.`;
+  ur.className = "ur";
+  ur.textContent = `فائل ${name} محفوظ ہو گئی۔ اب "Upload to MEGA" دبائیں، Add دبائیں، اور Downloads سے یہی فائل چنیں۔`;
+  ss.append(en, ur);
   $("megaBtn").hidden = false; $("shareBtn").hidden = false;
   updateSendInfo();
 };
@@ -338,6 +349,7 @@ $("sendBtn").onclick = async () => {
 // ---------- boot ----------
 const wordsP = loadWords();
 (async () => {
+  $("megaBtn").href = MEGA_UPLOAD_URL;
   if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(e => console.warn("sw", e));
   try { await wordsP; } catch (e) { status("Could not load the word list: " + e.message, "bad"); }
   await showResume();

@@ -45,7 +45,11 @@ review.csv              good / bad marks, when takes were reviewed
 manifest.json
 ```
 
-It then opens the share sheet of the phone, so you can pick WhatsApp. Chrome on Android does not share `.zip` files, so there the same file is shared as `<name>.zip.txt` (base64 text). If the phone cannot share files at all, the ZIP is downloaded; attach it in WhatsApp as a Document from Downloads.
+The ZIP is saved to Downloads as `psl_capture_<signer code>_<date>_s<NN>.zip` (NN = session number of that day on this phone; signer codes only, never names). Then **Upload to MEGA** appears: it opens the owner's MEGA file request in a new tab, where you tap Add and pick that ZIP. Do this after every session. The file request is upload-only: people who upload cannot see or download anything in the MEGA account. The link lives in one constant, `MEGA_UPLOAD_URL` at the top of `app.js`. No MEGA login, session key or token is in this repo, and none may be added: the page is public.
+
+The page cannot put the file into MEGA by itself. The file request page runs on mega.nz, encrypts in its own script and has no cross-origin upload API, so a page on another origin cannot hand it a file; the user picks the saved ZIP there.
+
+Fallback: **Share instead (WhatsApp)** opens the share sheet of the phone. Chrome on Android does not share `.zip` files, so there the same file is shared as `<name>.zip.txt` (base64 text). If the phone cannot share files at all, attach the ZIP in WhatsApp as a Document from Downloads.
 
 ## Review
 
