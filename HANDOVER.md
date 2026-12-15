@@ -1,0 +1,9 @@
+# Sign Capture handover
+
+Where work stands, so a crash, restart or new agent can resume cleanly. Update at the end of every task (newest first). Decisions live in DECISIONS.md.
+
+## 2026-12-15
+- Branch `main`, last commit 997b441 Default word list: all 738 words with videos; move Reference-100 users over once, keeping their place (2026-12-14).
+- Static recorder at https://rx290.github.io/sign-capture/ (landmarks only, consent first, offline, zip export). Data flows into psl-lab via scripts/import_capture_zip.py.
+- Latest: word list of all 738 words with reference clips, MEGA upload step after saving the ZIP.
+- Next: learners record the Reference 100 batch; PSL modelling resumes once enough signers per word arrive.
