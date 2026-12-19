@@ -1,5 +1,5 @@
 // Offline support: everything the site needs is cached on first use. No request ever goes to another site.
-const CACHE = "sign-capture-2026-12-15c";
+const CACHE = "sign-capture-2026-12-19a";
 const FILES = ["./", "index.html", "review.html", "style.css", "app.js", "review.js", "store.js", "words.csv", "list788.json", "vendor/jszip/jszip.min.js"];
 // The big MediaPipe files (about 23 MB) are cached when the page first loads them, so a slow connection downloads them once.
 // The page sends "warm" after the tracker has loaded; anything still missing from the cache is fetched then.
@@ -15,6 +15,8 @@ self.addEventListener("activate", e => {
 self.addEventListener("fetch", e => {
   const u = new URL(e.request.url);
   if (e.request.method !== "GET" || u.origin !== location.origin) return;
+  // only this app's own files: reference clips (rx290/psl-ref-clips, same origin) stream from the network, never cached here
+  if (!u.pathname.startsWith(new URL(self.registration.scope).pathname)) return;
   // small app files: network first (picks up fixes), cache when offline. Big vendor files: cache first.
   if (u.pathname.includes("/vendor/")) {
     e.respondWith(caches.match(e.request, { ignoreSearch: true }).then(r => r || fetch(e.request).then(r => {

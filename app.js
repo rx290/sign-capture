@@ -16,6 +16,10 @@ const REF_OK = /^https:\/\/(www\.)?psl\.org\.pk\//;
 // Owner's MEGA file request link (upload-only: uploaders cannot see or download anything in the account).
 // Change it here only. No MEGA login, session key or token may ever go in this repo: the page is public.
 const MEGA_UPLOAD_URL = "https://mega.nz/filerequest/xd0BjLJWfr0";
+// Reference videos (owner 19 Dec 2026: play them on this page, phone and laptop). The 788 pk-hfad-1 clips (CC BY 4.0) are served
+// by GitHub Pages from rx290/psl-ref-clips (same origin as this page, video/mp4), because GitHub release assets download as
+// application/octet-stream from another host. words.csv and list788.json carry the file name in "ref". No FESF video is used.
+const CLIP_BASE = "https://rx290.github.io/psl-ref-clips/clips/";
 
 const ls = {
   get(k, d) { try { const v = localStorage.getItem("sc." + k); return v === null ? d : JSON.parse(v); } catch { return d; } },
@@ -28,7 +32,7 @@ const PHASES = { 1: "Phase 1: stage-1 words", 2: "Phase 2: Ensei app signs", 3: 
 const MIN_PER_SIGN = 6;
 let full = null, fullP = null;
 const loadFull = () => fullP || (fullP = fetch("list788.json").then(r => { if (!r.ok) throw new Error("list788.json " + r.status); return r.json(); })
-  .then(d => { full = d.items.map(e => ({ word: e.en, label: e.label, urdu: e.ur, roman: "", group: "", url: "", phase: e.phase, clip: e.clip, hfad: e.hfad, alt: e.alt })); return full; })
+  .then(d => { full = d.items.map(e => ({ word: e.en, label: e.label, urdu: e.ur, roman: "", group: "", url: "", phase: e.phase, clip: e.clip, hfad: e.hfad, ref: e.ref || "", alt: e.alt })); return full; })
   .catch(e => { fullP = null; throw e; }));
 
 let consent = null, words = [], list = [], pos = 0, counts = {}, holistic = null, holisticP = null, stream = null, wake = null;
@@ -93,7 +97,7 @@ $("wipeBtn").onclick = async () => {
 // ---------- words ----------
 async function loadWords() {
   const rows = parseCsv(await (await fetch("words.csv")).text());
-  words = rows.filter(r => r.word).map(r => ({ word: r.word, label: safe(r.word), urdu: r.urdu || "", roman: r.roman || "", group: r.group || "", clip: r.clip || "",
+  words = rows.filter(r => r.word).map(r => ({ word: r.word, label: safe(r.word), urdu: r.urdu || "", roman: r.roman || "", group: r.group || "", clip: r.clip || "", ref: r.ref || "",
     url: REF_OK.test(r.url || "") ? r.url : "" }));
   const dl = $("wordList"); dl.innerHTML = "";
   for (const w of words) dl.appendChild(new Option(w.word));
@@ -140,7 +144,43 @@ function show() {
   $("batchText").textContent = `Word ${pos + 1} of ${list.length}. Finished: ${done} of ${list.length} words (${target} takes each).`;
   $("retakeBtn").disabled = !(lastTake && lastTake.label === w.label);
   showFull(w, target);
+  showRef(w);
 }
+
+// ---------- reference video ----------
+// Muted, looping, inline. Plays by itself when the word changes; paused and hidden during countdown and take.
+const refUrl = w => w && w.ref ? CLIP_BASE + w.ref + ".mp4" : "";
+let refRate = [0.5, 0.75, 1].includes(+ls.get("refRate", 1)) ? +ls.get("refRate", 1) : 1, refManual = false;
+function refPlay() { const v = $("refVid"); if (v.getAttribute("src")) { v.muted = true; v.play().catch(() => {}); } }
+function showRef(w) {
+  const u = refUrl(w), v = $("refVid");
+  $("refPanel").classList.toggle("hidden", !u); $("pair").classList.toggle("has-ref", !!u);
+  if (!u) { if (v.getAttribute("src")) { v.pause(); v.removeAttribute("src"); v.load(); } v.dataset.ref = ""; return; }
+  if (v.dataset.ref === w.ref) return;            // same word redrawn after a take: keep playing
+  v.dataset.ref = w.ref; v.src = u; $("refOpen").href = u;
+  v.defaultPlaybackRate = refRate; v.playbackRate = refRate; refManual = false;
+  if (!recording && !busy) refPlay();
+}
+function refHold(on) {
+  $("pair").classList.toggle("recording", on);
+  const v = $("refVid");
+  if (on) v.pause(); else if (!refManual) { v.currentTime = 0; refPlay(); }
+}
+function refButtons() {
+  const v = $("refVid");
+  $("refPlay").textContent = v.paused ? "Play" : "Pause";
+  $("refPlay").setAttribute("aria-label", (v.paused ? "Play" : "Pause") + " reference video");
+  for (const b of document.querySelectorAll(".speeds button")) b.classList.toggle("on", +b.dataset.rate === refRate);
+}
+$("refVid").addEventListener("play", refButtons); $("refVid").addEventListener("pause", refButtons);
+$("refVid").addEventListener("loadedmetadata", () => { $("refVid").playbackRate = refRate; });
+$("refPlay").onclick = () => { const v = $("refVid"); if (v.paused) { refManual = false; refPlay(); } else { refManual = true; v.pause(); } };
+$("refReplay").onclick = () => { const v = $("refVid"); refManual = false; v.currentTime = 0; refPlay(); };
+for (const b of document.querySelectorAll(".speeds button")) b.onclick = () => {
+  refRate = +b.dataset.rate; ls.set("refRate", refRate);
+  const v = $("refVid"); v.defaultPlaybackRate = refRate; v.playbackRate = refRate; refButtons();
+};
+refButtons();
 function showFull(w, target) {
   const on = !!w.phase, a = $("refLink"); $("fullInfo").classList.toggle("hidden", !on);
   if (!on) { a.textContent = "open reference"; return; }
@@ -152,7 +192,7 @@ function showFull(w, target) {
   const left = tot - done;
   $("fullHours").textContent = `About ${(left * MIN_PER_SIGN / 60).toFixed(1)} h left (${left} signs x ${MIN_PER_SIGN} min). All ${tot} signs: about ${Math.round(tot * MIN_PER_SIGN / 60)} h.`;
   const n = [];
-  if (w.clip) { a.href = w.clip; a.textContent = "open reference video"; a.classList.remove("hidden"); n.push("Watch the pk-hfad reference video (opens GitHub: public CC BY 4.0 release, one signer from Hamza Foundation Academy), then copy the sign."); }
+  if (w.clip) { a.href = refUrl(w) || w.clip; a.textContent = "open reference video"; a.classList.remove("hidden"); n.push("Watch the pk-hfad reference video (public CC BY 4.0 clip, one signer from Hamza Foundation Academy), then copy the sign."); }
   if (w.phase === 1) n.push("Stage-1 word: learn the sign from the FESF dictionary (psl.org.pk) in your own browser or on the lab PC, as in the recording brief. Do not copy FESF videos anywhere.");
   $("fullRef").textContent = n.join(" ");
 }
@@ -268,12 +308,14 @@ async function record() {
   const w = list[pos], secs = +$("secs").value;
   status(`Get ready: "${pretty(w.word)}"`);
   const cnt = $("count");
+  refHold(true);
   for (const n of [3, 2, 1]) { cnt.textContent = n; await sleep(1000); }
   cnt.textContent = ""; cnt.classList.add("rec");
   frames = []; recording = true; $("recBtn").classList.add("on");
   const t0 = performance.now();
   while (performance.now() - t0 < secs * 1000) { cnt.textContent = "REC " + Math.ceil(secs - (performance.now() - t0) / 1000); await sleep(100); }
   recording = false; $("recBtn").classList.remove("on"); cnt.textContent = ""; cnt.classList.remove("rec");
+  refHold(false);
   const fr = frames.slice(), hf = handFrac(fr), v = $("cam");
   let ok = false;
   if (fr.length < 5) status("Take too short: the phone could not keep up. Try again. / ریکارڈنگ بہت چھوٹی۔ دوبارہ کریں۔", "bad");

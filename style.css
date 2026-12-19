@@ -67,3 +67,16 @@ button:disabled { opacity:.4; cursor:default; }
   header { padding:6px 16px; }
 }
 [hidden] { display:none !important; }
+/* reference video beside the camera (desktop) or above it (phone). Hidden while a take is counting down or recording. */
+.pair { display:grid; grid-template-columns:1fr; gap:12px; align-items:start; }
+@media (min-width: 800px) { .pair.has-ref { grid-template-columns:minmax(0, 2fr) minmax(0, 3fr); } }
+.refpanel { margin:0; }
+.refpanel video { width:100%; aspect-ratio:4/3; max-height:45vh; background:#000; border-radius:10px; display:block; object-fit:contain; }
+.refctl { display:flex; flex-wrap:wrap; gap:6px; align-items:center; margin-top:6px; }
+.refctl .speeds { display:inline-flex; gap:4px; }
+button.sm { min-height:40px; padding:6px 12px; font-size:15px; }
+button.sm.on { background:var(--acc); color:#fff; }
+.refctl a { font-size:15px; padding:6px; }
+.credit { color:var(--mute); font-size:13px; margin-top:4px; }
+.pair.recording .refpanel { display:none; }
+.pair.recording { grid-template-columns:1fr; }

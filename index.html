@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#1f6f5c">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' 'unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob: mediastream:; connect-src 'self' blob: data:; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' 'unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob: mediastream: https://rx290.github.io; connect-src 'self' blob: data:; form-action 'none'">
 <title>Sign Capture</title>
 <link rel="stylesheet" href="style.css">
 </head>
@@ -94,7 +94,21 @@
   </div>
 
   <div class="card">
+    <div class="pair" id="pair">
+    <figure id="refPanel" class="refpanel hidden">
+      <video id="refVid" muted loop playsinline autoplay preload="auto" aria-label="Reference sign video"></video>
+      <div class="refctl">
+        <button type="button" class="ghost sm" id="refPlay" aria-label="Pause reference video">Pause</button>
+        <button type="button" class="ghost sm" id="refReplay">Replay</button>
+        <span class="speeds" role="group" aria-label="Speed">
+          <button type="button" class="ghost sm" data-rate="0.5">0.5x</button><button type="button" class="ghost sm" data-rate="0.75">0.75x</button><button type="button" class="ghost sm" data-rate="1">1x</button>
+        </span>
+        <a id="refOpen" target="_blank" rel="noopener noreferrer">open in new tab</a>
+      </div>
+      <figcaption class="credit">Reference: pk-hfad-1 (sign-language-translator, Mudassar Iqbal; Hamza Foundation Academy for the Deaf), <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>.</figcaption>
+    </figure>
     <div class="stage" id="stage"><video id="cam" playsinline muted></video><canvas id="overlay"></canvas><div id="count"></div><div id="rate"></div></div>
+    </div>
     <div class="btns">
       <button id="camBtn" class="big">Start camera / کیمرہ</button>
       <button id="recBtn" class="big rec" disabled>Record / ریکارڈ</button>

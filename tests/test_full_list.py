@@ -43,7 +43,7 @@ with sync_playwright() as p:
     # reference link on a phase-2 sign
     for _ in range(50): page.click("#nextBtn")
     href = page.evaluate("document.getElementById('refLink').href")
-    check("pk-hfad reference link", href.endswith("pk-hfad-1_a.single-handed-letter.mp4") and "releases/download/v0.0.2" in href, href)
+    check("pk-hfad reference link (playable copy, 19 Dec)", href == "https://rx290.github.io/psl-ref-clips/clips/a-single-handed-letter.mp4", href)
     # fake takes: first 60 labels done (3 takes each) -> resume must land on item 61
     n = page.evaluate("""async labs => { const s = await import('./store.js'); const c = (await s.allConsent())[0];
       for (const l of labs) for (let k = 0; k < 3; k++) await s.putTake({ id: `cap_st1-02_${l}_${k}`, label: l, signer: 'st1-02', dataset: c.dataset, frames: 10, hand_frac: 0.9,
