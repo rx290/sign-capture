@@ -14,6 +14,7 @@ Flow:
 2. Word card: the word, its Urdu form when the list has one, and a progress counter. The first batch is "Reference 100": 100 everyday words that each have an open-licence reference clip (pk-hfad-1, CC BY 4.0, group "ref100" in words.csv). "All words with videos" (738: Reference 100 first, then words with `clip` 1, then `clip` 2, so list position = clip file number on MEGA), "Basic 100" and "All words" are in Settings.
 
    **Full list (817 signs: the 788 pk-hfad signs plus 29 stage-1 words not in it), after Stage 1** (Settings, Word list, or open the site with `?list=full`): walks one signer through every sign in a fixed order: phase 1 the 50 stage-1 words, phase 2 the 106 signs used in the Ensei app, phase 3 the other 661 pk-hfad-1 signs (817 entries = the 788 pk-hfad signs + 29 stage-1 words not in it). It always jumps to the first sign still needing takes, shows done / total, progress per phase, an hours estimate (6 min per sign, about 82 h) and the reference (a public pk-hfad release clip link, or the FESF lookup instruction for stage-1 words). Data file `list788.json`, built by `tools/build_list788.py`; test `tests/test_full_list.py`.
+   **Reference video player** (19 Dec 2026): when the word has a pk-hfad-1 clip, the clip plays on the page by itself (muted, looping, inline, phone and laptop), beside the camera on a wide screen and above it on a phone. Buttons: Pause / Play, Replay, speed 0.5x, 0.75x, 1x (kept between words), "open in new tab". The credit line "pk-hfad-1 ... CC BY 4.0" sits under the video. During the countdown and the take the video is paused and hidden, then it plays again. Stage-1 words without an open clip show no player and keep the FESF lookup text. The clips are served by GitHub Pages from the public repo [rx290/psl-ref-clips](https://github.com/rx290/psl-ref-clips) (all 788 pk-hfad-1 clips, renamed only, 318 MB, `video/mp4`, same origin as this page). The GitHub release files cannot be used inline: they download as `application/octet-stream` attachments from a signed URL on another host that the page's Content-Security-Policy blocks. `words.csv` and `list788.json` carry the clip file name in `ref` (`tools/add_clip_refs.py`). Test: `tests/test_ref_player.py`.
 3. Record: 3-2-1 countdown, then the take stops by itself after the set time (default 4 seconds). Default 3 takes per word, then the next word comes up.
 4. Quality check: a take is rejected with a message when hands are visible in less than half of the frames. Re-take deletes the last take of the current word and records again.
 5. Hands-free mode (Settings) starts the next take by itself after a good one, for recording alone with the phone on a tripod.
@@ -23,7 +24,7 @@ Takes from the learner role are tagged `dataset=learner`. They are used for trai
 ## Privacy
 
 - Nothing leaves the phone until you press **Send to Asad**, and then only as a file that you send yourself.
-- No server, no accounts, no analytics, no cookies. A Content-Security-Policy blocks requests to any other site.
+- No server, no accounts, no analytics, no cookies. A Content-Security-Policy blocks requests to any other site; the only outside files are the public reference clips from rx290.github.io (videos are only played, nothing is sent).
 - After the first load the page works offline (a service worker keeps about 23 MB of files).
 - **Delete all data on this phone** is under "More" on the recording screen. To delete data that was already sent, give your signer code to Asad; it is deleted within 14 days.
 
@@ -71,7 +72,7 @@ Fallback: **Share instead (WhatsApp)** opens the share sheet of the phone. Chrom
 - `review.html`, `review.js`: replay and good / bad marks
 - `store.js`: device storage, float16 `.npy` / `.npz` writing, ZIP export and import, skeleton drawing
 - `sw.js`: offline cache
-- `words.csv`: word list. Sources are credited in its `source` column (sign-language-translator pk-hfad-1, CC BY 4.0; Mohib SignSpeak word list, Apache-2.0; WLPSL word list). Only words, no dictionary videos, images or embeds. An "open reference" link appears only for rows that have a `url` column pointing to a psl.org.pk word page.
+- `words.csv`: word list. Sources are credited in its `source` column (sign-language-translator pk-hfad-1, CC BY 4.0; Mohib SignSpeak word list, Apache-2.0; WLPSL word list). No FESF / psl.org.pk dictionary videos, images or embeds; the only videos are the pk-hfad-1 reference clips (CC BY 4.0) played from rx290/psl-ref-clips. An "open reference" link appears only for rows that have a `url` column pointing to a psl.org.pk word page.
 - `vendor/mediapipe/`: MediaPipe Tasks Vision bundle, WebAssembly and the Holistic model (Apache-2.0, see `vendor/mediapipe/LICENSE.txt`)
 - `vendor/jszip/`: JSZip 3.10.1 (MIT or GPLv3, see `vendor/jszip/LICENSE.markdown`)
 
